@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Alert, AlertDescription } from '../ui/alert';
-import { useAuth } from '../../contexts/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
-import { Film, Loader2, Eye, EyeOff, CheckCircle } from 'lucide-react';
-import { useToast } from '../../hooks/use-toast';
+import React, {useState} from 'react';
+import {Button} from '../ui/button';
+import {Input} from '../ui/input';
+import {Label} from '../ui/label';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../ui/card';
+import {Alert, AlertDescription} from '../ui/alert';
+import {useAuth} from '../../contexts/AuthContext';
+import {Link, useNavigate} from 'react-router-dom';
+import {CheckCircle, Eye, EyeOff, Film, Loader2} from 'lucide-react';
+import {useToast} from '../../hooks/use-toast';
 
 const RegisterForm = () => {
   const [formData, setFormData] = useState({
@@ -21,9 +21,9 @@ const RegisterForm = () => {
   const [error, setError] = useState('');
   const [passwordErrors, setPasswordErrors] = useState([]);
 
-  const { register } = useAuth();
+  const {register} = useAuth();
   const navigate = useNavigate();
-  const { toast } = useToast();
+  const {toast} = useToast();
 
   const validatePassword = (password) => {
     const errors = [];
@@ -35,8 +35,8 @@ const RegisterForm = () => {
   };
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    const {name, value} = e.target;
+    setFormData(prev => ({...prev, [name]: value}));
 
     if (name === 'password') {
       setPasswordErrors(validatePassword(value));
@@ -66,7 +66,7 @@ const RegisterForm = () => {
       const userData = await register({
         username: formData.username,
         password: formData.password,
-        roles: [{ name: 'USER' }]
+        roles: [{name: 'USER'}]
       });
 
       toast({
@@ -93,8 +93,9 @@ const RegisterForm = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-hero p-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
-          <h1 className="flex items-center justify-center text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent px-4 py-2 shadow-lg shadow-primary/30 select-none inline-block">
-            <Film className="h-10 w-10 text-primary-foreground mr-3" />
+          <h1
+            className="flex items-center justify-center text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent px-4 py-2 shadow-lg shadow-primary/30 select-none inline-block">
+            <Film className="h-10 w-10 text-primary-foreground mr-3"/>
             CinePortal
           </h1>
           {/*<p className="text-muted-foreground mt-3 tracking-wide font-semibold text-sm">*/}
@@ -153,9 +154,9 @@ const RegisterForm = () => {
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? (
-                      <EyeOff className="h-5 w-5 text-muted-foreground" />
+                      <EyeOff className="h-5 w-5 text-muted-foreground"/>
                     ) : (
-                      <Eye className="h-5 w-5 text-muted-foreground" />
+                      <Eye className="h-5 w-5 text-muted-foreground"/>
                     )}
                   </Button>
                 </div>
@@ -179,7 +180,7 @@ const RegisterForm = () => {
                               isValid ? 'text-green-500' : 'text-muted-foreground'
                             }`}
                           >
-                            <CheckCircle className={`h-3 w-3 ${isValid ? 'opacity-100' : 'opacity-30'}`} />
+                            <CheckCircle className={`h-3 w-3 ${isValid ? 'opacity-100' : 'opacity-30'}`}/>
                             <span>{requirement}</span>
                           </div>
                         );
@@ -211,9 +212,9 @@ const RegisterForm = () => {
                     aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
                   >
                     {showConfirmPassword ? (
-                      <EyeOff className="h-5 w-5 text-muted-foreground" />
+                      <EyeOff className="h-5 w-5 text-muted-foreground"/>
                     ) : (
-                      <Eye className="h-5 w-5 text-muted-foreground" />
+                      <Eye className="h-5 w-5 text-muted-foreground"/>
                     )}
                   </Button>
                 </div>
@@ -226,7 +227,7 @@ const RegisterForm = () => {
               >
                 {loading ? (
                   <>
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin"/>
                     Creating Account...
                   </>
                 ) : (

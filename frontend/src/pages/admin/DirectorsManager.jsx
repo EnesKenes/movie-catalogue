@@ -1,24 +1,33 @@
-import React, { useState, useEffect } from 'react';
-import { Card, CardContent } from '../../components/ui/card';
-import { Button } from '../../components/ui/button';
-import { Badge } from '../../components/ui/badge';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../../components/ui/dialog';
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '../../components/ui/alert-dialog';
-import { useToast } from '../../hooks/use-toast';
-import { usePagedData } from '../../hooks/usePagedData';
-import { useEntityManagement } from '../../hooks/useEntityManagement';
+import React, {useEffect, useState} from 'react';
+import {Card, CardContent} from '../../components/ui/card';
+import {Button} from '../../components/ui/button';
+import {Badge} from '../../components/ui/badge';
+import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '../../components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger
+} from '../../components/ui/alert-dialog';
+import {useToast} from '../../hooks/use-toast';
+import {usePagedData} from '../../hooks/usePagedData';
+import {useEntityManagement} from '../../hooks/useEntityManagement';
 import apiService from '../../services/api';
 import Header from '../../components/Layout/Header';
-import { User, Plus, Edit, Trash2 } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import {Clapperboard, Edit, Plus, Trash2, User} from 'lucide-react';
+import {useSearchParams} from 'react-router-dom';
 import SearchBar from "../../components/Movies/SearchBar.jsx";
 import DirectorForm from "../../components/Forms/DirectorForm.jsx";
-import { Clapperboard } from "lucide-react";
 import Pagination from '../../components/Layout/Pagination';
 
 const DirectorsManager = () => {
-  const { toast } = useToast();
-  
+  const {toast} = useToast();
+
   // Use custom hooks for pagination and entity management
   const {
     data: directors,
@@ -41,10 +50,10 @@ const DirectorsManager = () => {
     applyFilters
   } = useEntityManagement(null, 'Director');
 
-  const [newDirector, setNewDirector] = useState({ name: '' });
+  const [newDirector, setNewDirector] = useState({name: ''});
 
   const [searchParams] = useSearchParams();
-  
+
   useEffect(() => {
     if (searchParams.get('create')) {
       setIsCreateOpen(true);
@@ -57,9 +66,9 @@ const DirectorsManager = () => {
 
     try {
       await apiService.createDirector(newDirector);
-      toast({ title: "Success", description: "Director created successfully" });
+      toast({title: "Success", description: "Director created successfully"});
       setIsCreateOpen(false);
-      setNewDirector({ name: '' });
+      setNewDirector({name: ''});
       refetch();
     } catch (error) {
       toast({
@@ -79,8 +88,8 @@ const DirectorsManager = () => {
     }
 
     try {
-      await apiService.updateDirector(editingDirector.id, { name: editingDirector.name });
-      toast({ title: "Success", description: "Director updated successfully" });
+      await apiService.updateDirector(editingDirector.id, {name: editingDirector.name});
+      toast({title: "Success", description: "Director updated successfully"});
       setEditingDirector(null);
       refetch();
     } catch (error) {
@@ -95,7 +104,7 @@ const DirectorsManager = () => {
   const handleDeleteDirector = async (directorId) => {
     try {
       await apiService.deleteDirector(directorId);
-      toast({ title: "Success", description: "Director deleted successfully" });
+      toast({title: "Success", description: "Director deleted successfully"});
       refetch();
     } catch (error) {
       toast({
@@ -107,11 +116,11 @@ const DirectorsManager = () => {
   };
 
   const handleNewDirectorChange = (e) => {
-    setNewDirector({ ...newDirector, name: e.target.value });
+    setNewDirector({...newDirector, name: e.target.value});
   };
 
   const handleEditingDirectorChange = (e) => {
-    setEditingDirector({ ...editingDirector, name: e.target.value });
+    setEditingDirector({...editingDirector, name: e.target.value});
   };
 
   const filteredDirectors = applyFilters(directors);
@@ -119,10 +128,10 @@ const DirectorsManager = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background">
-        <Header />
+        <Header/>
         <main className="container mx-auto px-4 py-8">
           <div className="space-y-4">
-            {Array.from({ length: 6 }).map((_, i) => (
+            {Array.from({length: 6}).map((_, i) => (
               <div key={i} className="h-24 bg-muted rounded animate-pulse"></div>
             ))}
           </div>
@@ -133,7 +142,7 @@ const DirectorsManager = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header/>
       <main className="container mx-auto px-4 py-8">
         <div className="space-y-6">
           {/* Header */}
@@ -148,11 +157,11 @@ const DirectorsManager = () => {
               )}
 
             </div>
-            
+
             <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
               <DialogTrigger asChild>
                 <Button>
-                  <Plus className="h-4 w-4 mr-2" />
+                  <Plus className="h-4 w-4 mr-2"/>
                   Add Director
                 </Button>
               </DialogTrigger>
@@ -185,7 +194,7 @@ const DirectorsManager = () => {
           {/* Search Bar */}
           <SearchBar
             onSearch={(newFilters) => setFilters(newFilters)}
-            onClear={() => setFilters({ searchTerm: '', searchType: 'name' })}
+            onClear={() => setFilters({searchTerm: '', searchType: 'name'})}
             initialFilters={filters}
           />
 
@@ -197,7 +206,7 @@ const DirectorsManager = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 bg-gradient-secondary rounded-full flex items-center justify-center">
-                        <User className="h-5 w-5 text-muted-foreground" />
+                        <User className="h-5 w-5 text-muted-foreground"/>
                       </div>
 
                       <div className="space-y-1">
@@ -207,11 +216,11 @@ const DirectorsManager = () => {
 
                     <div className="flex items-center gap-1">
                       <Dialog open={editingDirector?.id === director.id} onOpenChange={(open) =>
-                        open ? setEditingDirector({ ...director }) : setEditingDirector(null)
+                        open ? setEditingDirector({...director}) : setEditingDirector(null)
                       }>
                         <DialogTrigger asChild>
                           <Button variant="outline" size="sm">
-                            <Edit className="h-4 w-4 mr-1" />
+                            <Edit className="h-4 w-4 mr-1"/>
                             Edit
                           </Button>
                         </DialogTrigger>
@@ -234,7 +243,7 @@ const DirectorsManager = () => {
                       <AlertDialog>
                         <AlertDialogTrigger asChild>
                           <Button variant="outline" size="sm" className="text-destructive hover:text-destructive">
-                            <Trash2 className="h-4 w-4 mr-1" />
+                            <Trash2 className="h-4 w-4 mr-1"/>
                             Delete
                           </Button>
                         </AlertDialogTrigger>
@@ -275,7 +284,7 @@ const DirectorsManager = () => {
           {filteredDirectors.length === 0 && (
             <Card className="bg-gradient-card border-border">
               <CardContent className="p-12 text-center">
-                <Clapperboard className="h-12 w-12 text-muted-foreground mx-auto" />
+                <Clapperboard className="h-12 w-12 text-muted-foreground mx-auto"/>
                 <h3 className="text-lg font-semibold text-foreground mb-2">No directors found</h3>
                 <p className="text-muted-foreground mb-4">
                   {filters.searchTerm
@@ -284,7 +293,7 @@ const DirectorsManager = () => {
                 </p>
                 {!filters.searchTerm && (
                   <Button onClick={() => setIsCreateOpen(true)}>
-                    <Plus className="h-4 w-4 mr-2" />
+                    <Plus className="h-4 w-4 mr-2"/>
                     Add Director
                   </Button>
                 )}

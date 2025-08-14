@@ -1,11 +1,11 @@
-import React, { useState, useCallback } from 'react';
-import { Input } from '../ui/input';
-import { Button } from '../ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { Search, X, Filter } from 'lucide-react';
-import { Badge } from '../ui/badge';
+import React, {useCallback, useState} from 'react';
+import {Input} from '../ui/input';
+import {Button} from '../ui/button';
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '../ui/select';
+import {Filter, Search, X} from 'lucide-react';
+import {Badge} from '../ui/badge';
 
-const SearchBar = ({ onSearch, onClear, initialFilters = {}, showFilters = false }) => {
+const SearchBar = ({onSearch, onClear, initialFilters = {}, showFilters = false}) => {
   const [searchTerm, setSearchTerm] = useState(initialFilters.searchTerm || '');
   const [searchType, setSearchType] = useState(initialFilters.searchType || 'title');
   const [genre, setGenre] = useState(initialFilters.genre || '');
@@ -13,7 +13,7 @@ const SearchBar = ({ onSearch, onClear, initialFilters = {}, showFilters = false
   const [isExpanded, setIsExpanded] = useState(false);
 
   const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 50 }, (_, i) => currentYear - i);
+  const years = Array.from({length: 50}, (_, i) => currentYear - i);
 
   const handleSearch = useCallback(() => {
     const filters = {
@@ -48,14 +48,14 @@ const SearchBar = ({ onSearch, onClear, initialFilters = {}, showFilters = false
       {/* Main Search Bar */}
       <div className="flex gap-2">
         <div className="flex-1 relative">
-          <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-2 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
           <Input
             placeholder={`Search...`}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             onKeyDown={handleKeyPress}
             className="pl-10 transition-all duration-300 focus:shadow-glow-accent"
-            style={{ paddingLeft: '28px' }} // <-- forcing this because i cant find another way
+            style={{paddingLeft: '28px'}} // <-- forcing this because i cant find another way
           />
         </div>
 
@@ -63,7 +63,7 @@ const SearchBar = ({ onSearch, onClear, initialFilters = {}, showFilters = false
         {showFilters && (
           <Select value={searchType} onValueChange={setSearchType}>
             <SelectTrigger className="w-32">
-              <SelectValue placeholder="Search by..." />
+              <SelectValue placeholder="Search by..."/>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="title">Title</SelectItem>
@@ -82,7 +82,7 @@ const SearchBar = ({ onSearch, onClear, initialFilters = {}, showFilters = false
             onClick={() => setIsExpanded(!isExpanded)}
             className={`relative ${activeFilterCount > 0 ? 'border-primary' : ''}`}
           >
-            <Filter className="h-4 w-4" />
+            <Filter className="h-4 w-4"/>
             {activeFilterCount > 0 && (
               <Badge
                 variant="destructive"
@@ -100,7 +100,7 @@ const SearchBar = ({ onSearch, onClear, initialFilters = {}, showFilters = false
 
         {hasActiveFilters && (
           <Button variant="outline" onClick={handleClear}>
-            <X className="h-4 w-4 mr-1" />
+            <X className="h-4 w-4 mr-1"/>
             Clear
           </Button>
         )}
@@ -109,7 +109,8 @@ const SearchBar = ({ onSearch, onClear, initialFilters = {}, showFilters = false
 
       {/* Advanced Filters (only if showFilters is true) */}
       {showFilters && isExpanded && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gradient-secondary rounded-lg border border-border">
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gradient-secondary rounded-lg border border-border">
           {/* Genre free-text */}
           <div className="space-y-2">
             <label className="text-sm font-medium text-foreground">Genre</label>
@@ -130,7 +131,7 @@ const SearchBar = ({ onSearch, onClear, initialFilters = {}, showFilters = false
               onValueChange={(val) => setYear(val === "all" ? "" : val)}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Select year" />
+                <SelectValue placeholder="Select year"/>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Years</SelectItem>

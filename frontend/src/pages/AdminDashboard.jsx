@@ -1,22 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, {useEffect, useState} from 'react';
 import Header from '../components/Layout/Header';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
-import { Button } from '../components/ui/button';
-import { Badge } from '../components/ui/badge';
-import { useNavigate } from 'react-router-dom';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../components/ui/card';
+import {Button} from '../components/ui/button';
+import {Badge} from '../components/ui/badge';
+import {useNavigate} from 'react-router-dom';
 import apiService from '../services/api';
-import { 
-  Film, 
-  Users, 
-  User, 
-  TrendingUp, 
-  Plus, 
-  Search, 
-  Star, 
-  Calendar,
-  BarChart3,
-  Activity
-} from 'lucide-react';
+import {Activity, Calendar, Film, Plus, TrendingUp, User, Users} from 'lucide-react';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -64,9 +53,9 @@ const AdminDashboard = () => {
     const checkSystemStatus = async () => {
       try {
         await apiService.ping();
-        setSystemStatus({ online: true, checking: false });
+        setSystemStatus({online: true, checking: false});
       } catch (error) {
-        setSystemStatus({ online: false, checking: false });
+        setSystemStatus({online: false, checking: false});
       }
     };
 
@@ -121,13 +110,13 @@ const AdminDashboard = () => {
     }
   ];
 
-  const StatCard = ({ title, value, icon: Icon, description, trend, titleClassName = '', valueClassName = '' }) => (
+  const StatCard = ({title, value, icon: Icon, description, trend, titleClassName = '', valueClassName = ''}) => (
     <Card className="bg-gradient-card border-border hover:shadow-card transition-all duration-300 mb-1">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className={`font-medium text-muted-foreground ${titleClassName}`}>
           {title}
         </CardTitle>
-        <Icon className="text-muted-foreground" />
+        <Icon className="text-muted-foreground"/>
       </CardHeader>
       <CardContent>
         <div className={`font-bold text-foreground -mt-4 ${valueClassName}`}>{value}</div>
@@ -138,7 +127,7 @@ const AdminDashboard = () => {
         )}
         {trend && (
           <div className="flex items-center mt-2 text-xs">
-            <TrendingUp className="h-3 w-3 text-green-500 mr-1" />
+            <TrendingUp className="h-3 w-3 text-green-500 mr-1"/>
             <span className="text-green-500">{trend}</span>
           </div>
         )}
@@ -149,10 +138,10 @@ const AdminDashboard = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background">
-        <Header />
+        <Header/>
         <main className="container mx-auto px-4 py-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {Array.from({ length: 4 }).map((_, i) => (
+            {Array.from({length: 4}).map((_, i) => (
               <Card key={i} className="animate-pulse">
                 <CardHeader>
                   <div className="h-4 bg-muted rounded w-3/4"></div>
@@ -171,8 +160,8 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
-      
+      <Header/>
+
       <main className="container mx-auto px-4 py-8">
         <div className="space-y-8">
           {/* Welcome Header */}
@@ -243,15 +232,16 @@ const AdminDashboard = () => {
               {quickActions.map((action, index) => {
                 const Icon = action.icon;
                 return (
-                  <Card 
+                  <Card
                     key={index}
                     className="group cursor-pointer bg-gradient-card border-border hover:shadow-card transition-all duration-300 hover:scale-[1.02]"
                     onClick={action.action}
                   >
                     <CardContent className="p-6">
                       <div className="flex items-center gap-4">
-                        <div className={`p-3 rounded-lg ${action.color} ${action.hoverColor} transition-colors group-hover:shadow-lg`}>
-                          <Icon className="h-6 w-6 text-white" />
+                        <div
+                          className={`p-3 rounded-lg ${action.color} ${action.hoverColor} transition-colors group-hover:shadow-lg`}>
+                          <Icon className="h-6 w-6 text-white"/>
                         </div>
                         <div className="flex-1">
                           <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
@@ -276,7 +266,7 @@ const AdminDashboard = () => {
             <Card className="bg-gradient-card border-border">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Film className="h-5 w-5" />
+                  <Film className="h-5 w-5"/>
                   Recent Movies
                 </CardTitle>
                 <CardDescription>
@@ -286,20 +276,21 @@ const AdminDashboard = () => {
               <CardContent className="space-y-4">
                 {stats.recentMovies.length > 0 ? (
                   stats.recentMovies.map((movie) => (
-                    <div key={movie.id} className="flex items-center justify-between p-3 bg-gradient-secondary rounded-lg">
+                    <div key={movie.id}
+                         className="flex items-center justify-between p-3 bg-gradient-secondary rounded-lg">
                       <div className="flex-1">
                         <h4 className="font-medium text-foreground">{movie.title}</h4>
                         <div className="flex items-center gap-4 text-sm text-muted-foreground">
                           <span className="flex items-center gap-1">
-                            <Calendar className="h-3 w-3" />
+                            <Calendar className="h-3 w-3"/>
                             {movie.year}
                           </span>
                           <span>{movie.genre}</span>
                           {movie.directorDTO && <span>{movie.directorDTO.name}</span>}
                         </div>
                       </div>
-                      <Button 
-                        size="sm" 
+                      <Button
+                        size="sm"
                         variant="outline"
                         onClick={() => navigate(`/admin/movies/${movie.id}`)}
                       >
@@ -310,8 +301,8 @@ const AdminDashboard = () => {
                 ) : (
                   <p className="text-muted-foreground text-center py-4">No recent movies</p>
                 )}
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   className="w-full"
                   onClick={() => navigate('/admin/movies')}
                 >
@@ -324,7 +315,7 @@ const AdminDashboard = () => {
             <Card className="bg-gradient-card border-border">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Users className="h-5 w-5" />
+                  <Users className="h-5 w-5"/>
                   Recent Users
                 </CardTitle>
                 <CardDescription>
@@ -334,7 +325,8 @@ const AdminDashboard = () => {
               <CardContent className="space-y-4">
                 {stats.recentUsers.length > 0 ? (
                   stats.recentUsers.map((user) => (
-                    <div key={user.id} className="flex items-center justify-between p-3 bg-gradient-secondary rounded-lg">
+                    <div key={user.id}
+                         className="flex items-center justify-between p-3 bg-gradient-secondary rounded-lg">
                       <div className="flex-1">
                         <h4 className="font-medium text-foreground">{user.username}</h4>
                         <div className="flex items-center gap-2">
@@ -345,8 +337,8 @@ const AdminDashboard = () => {
                           ))}
                         </div>
                       </div>
-                      <Button 
-                        size="sm" 
+                      <Button
+                        size="sm"
                         variant="outline"
                         onClick={() => navigate(`/admin/users/${user.username}`)}
                       >
@@ -357,8 +349,8 @@ const AdminDashboard = () => {
                 ) : (
                   <p className="text-muted-foreground text-center py-4">No recent users</p>
                 )}
-                <Button 
-                  variant="outline" 
+                <Button
+                  variant="outline"
                   className="w-full"
                   onClick={() => navigate('/admin/users')}
                 >

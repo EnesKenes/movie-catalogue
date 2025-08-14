@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
-import { usePagination } from './usePagination';
+import {useCallback, useEffect, useState} from 'react';
+import {usePagination} from './usePagination';
 
 export const usePagedData = (fetchFunction, dependencies = [], initialPageSize = 10) => {
   const [data, setData] = useState([]);
@@ -8,7 +8,7 @@ export const usePagedData = (fetchFunction, dependencies = [], initialPageSize =
 
   // usePagination hook
   const pagination = usePagination(initialPageSize);
-  const { page, pageSize, updatePagination } = pagination;
+  const {page, pageSize, updatePagination} = pagination;
 
   // fetchData
   const fetchData = useCallback(async (pageNumber = page, currentPageSize = pageSize) => {

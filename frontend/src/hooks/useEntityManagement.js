@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useToast } from './use-toast';
+import {useState} from 'react';
+import {useToast} from './use-toast';
 
 export const useEntityManagement = (apiService, entityName) => {
   const [isCreateOpen, setIsCreateOpen] = useState(false);
@@ -11,10 +11,10 @@ export const useEntityManagement = (apiService, entityName) => {
     year: ''
   });
 
-  const { toast } = useToast();
+  const {toast} = useToast();
 
   const showSuccessToast = (message) => {
-    toast({ title: "Success", description: message });
+    toast({title: "Success", description: message});
   };
 
   const showErrorToast = (message) => {

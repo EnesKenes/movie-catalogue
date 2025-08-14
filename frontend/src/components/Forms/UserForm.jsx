@@ -1,16 +1,16 @@
 import React from "react";
 
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
+import {Button} from "../ui/button";
+import {Input} from "../ui/input";
 import {Badge} from "../ui/badge";
 
-const UserForm = ({ user, onChange, onSubmit, onCancel, isEditing, setUser }) => {
+const UserForm = ({user, onChange, onSubmit, onCancel, isEditing, setUser}) => {
   const toggleRole = (roleName) => {
     const hasRole = user.roles.some(r => r.name === roleName);
     const updatedRoles = hasRole
       ? user.roles.filter(r => r.name !== roleName)
-      : [...user.roles, { id: roleName, name: roleName }];
-    setUser({ ...user, roles: updatedRoles });
+      : [...user.roles, {id: roleName, name: roleName}];
+    setUser({...user, roles: updatedRoles});
   };
 
   return (

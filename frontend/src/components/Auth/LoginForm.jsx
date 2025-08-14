@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Alert, AlertDescription } from '../ui/alert';
-import { useAuth } from '../../contexts/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
-import { Film, Loader2, Eye, EyeOff } from 'lucide-react';
-import { useToast } from '../../hooks/use-toast';
+import React, {useState} from 'react';
+import {Button} from '../ui/button';
+import {Input} from '../ui/input';
+import {Label} from '../ui/label';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../ui/card';
+import {Alert, AlertDescription} from '../ui/alert';
+import {useAuth} from '../../contexts/AuthContext';
+import {Link, useNavigate} from 'react-router-dom';
+import {Eye, EyeOff, Film, Loader2} from 'lucide-react';
+import {useToast} from '../../hooks/use-toast';
 
 const LoginForm = () => {
   const [username, setUsername] = useState('');
@@ -16,9 +16,9 @@ const LoginForm = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const { login } = useAuth();
+  const {login} = useAuth();
   const navigate = useNavigate();
-  const { toast } = useToast();
+  const {toast} = useToast();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -54,8 +54,9 @@ const LoginForm = () => {
     <div className="min-h-screen flex items-center justify-center bg-gradient-hero p-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
-          <h1 className="flex items-center justify-center text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent  px-4 py-2 shadow-lg shadow-primary/30 select-none inline-block">
-            <Film className="h-10 w-10 text-primary-foreground mr-3" />
+          <h1
+            className="flex items-center justify-center text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent  px-4 py-2 shadow-lg shadow-primary/30 select-none inline-block">
+            <Film className="h-10 w-10 text-primary-foreground mr-3"/>
             CinePortal
           </h1>
           {/*<p className="text-muted-foreground mt-3 tracking-wide font-semibold text-sm">*/}
@@ -116,9 +117,9 @@ const LoginForm = () => {
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? (
-                      <EyeOff className="h-5 w-5 text-muted-foreground" />
+                      <EyeOff className="h-5 w-5 text-muted-foreground"/>
                     ) : (
-                      <Eye className="h-5 w-5 text-muted-foreground" />
+                      <Eye className="h-5 w-5 text-muted-foreground"/>
                     )}
                   </Button>
                 </div>
@@ -131,7 +132,7 @@ const LoginForm = () => {
               >
                 {loading ? (
                   <>
-                    <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                    <Loader2 className="mr-2 h-5 w-5 animate-spin"/>
                     Signing In...
                   </>
                 ) : (

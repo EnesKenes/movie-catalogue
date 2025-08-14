@@ -1,15 +1,9 @@
-import React, { useState, useEffect } from "react";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/components/ui/select";
-import { useToast } from "@/hooks/use-toast";
+import React, {useEffect, useState} from "react";
+import {Label} from "@/components/ui/label";
+import {Input} from "@/components/ui/input";
+import {Button} from "@/components/ui/button";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from "@/components/ui/select";
+import {useToast} from "@/hooks/use-toast";
 
 const MovieForm = ({
                      initialData = {},
@@ -18,7 +12,7 @@ const MovieForm = ({
                      onCancel,
                      isEditing,
                    }) => {
-  const { toast } = useToast();
+  const {toast} = useToast();
   const [form, setForm] = useState(() => ({
     title: initialData.title || "",
     year: initialData.year || "",
@@ -49,7 +43,7 @@ const MovieForm = ({
   }, [initialData, isEditing, directors]);
 
   const handleChange = (field, value) => {
-    setForm((prev) => ({ ...prev, [field]: value }));
+    setForm((prev) => ({...prev, [field]: value}));
   };
 
   const handleImageChange = (e) => {
@@ -128,7 +122,7 @@ const MovieForm = ({
           }}
         >
           <SelectTrigger>
-            <SelectValue placeholder="Select director" />
+            <SelectValue placeholder="Select director"/>
           </SelectTrigger>
           <SelectContent>
             {sortedDirectors.map((director) => (

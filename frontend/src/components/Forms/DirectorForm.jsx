@@ -1,10 +1,10 @@
 import React from 'react';
 
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
-import { Label } from "../ui/label";
+import {Button} from "../ui/button";
+import {Input} from "../ui/input";
+import {Label} from "../ui/label";
 
-const DirectorForm = ({ director, onChange, onSubmit, onCancel, isEditing }) => {
+const DirectorForm = ({director, onChange, onSubmit, onCancel, isEditing}) => {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div>

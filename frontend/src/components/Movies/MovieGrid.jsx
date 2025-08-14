@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import MovieCard from './MovieCard';
-import { Alert, AlertDescription } from '../ui/alert';
-import { Skeleton } from '../ui/skeleton';
+import {Alert, AlertDescription} from '../ui/alert';
+import {Skeleton} from '../ui/skeleton';
 import SearchBar from './SearchBar';
 
 const MovieGrid = ({
@@ -50,11 +50,11 @@ const MovieGrid = ({
       {/* Loading */}
       {loading && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {Array.from({ length: 8 }).map((_, index) => (
+          {Array.from({length: 8}).map((_, index) => (
             <div key={index} className="space-y-3">
-              <Skeleton className="aspect-[2/3] w-full rounded-lg" />
-              <Skeleton className="h-4 w-3/4" />
-              <Skeleton className="h-3 w-1/2" />
+              <Skeleton className="aspect-[2/3] w-full rounded-lg"/>
+              <Skeleton className="h-4 w-3/4"/>
+              <Skeleton className="h-3 w-1/2"/>
             </div>
           ))}
         </div>
@@ -70,7 +70,7 @@ const MovieGrid = ({
       {/* Empty State */}
       {!loading && !error && movies.length === 0 && (
         <div className="text-center py-12">
-          {EmptyIcon && <EmptyIcon className="h-16 w-16 text-muted-foreground mx-auto mb-4" />}
+          {EmptyIcon && <EmptyIcon className="h-16 w-16 text-muted-foreground mx-auto mb-4"/>}
           <h3 className="text-lg font-semibold mb-2">{emptyTitle}</h3>
           <p className="text-muted-foreground">{emptyDescription}</p>
         </div>

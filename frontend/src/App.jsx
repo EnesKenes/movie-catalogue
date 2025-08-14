@@ -1,9 +1,9 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider } from "./contexts/AuthContext";
+import {Toaster} from "@/components/ui/toaster";
+import {Toaster as Sonner} from "@/components/ui/sonner";
+import {TooltipProvider} from "@/components/ui/tooltip";
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import {BrowserRouter, Navigate, Route, Routes} from "react-router-dom";
+import {AuthProvider} from "./contexts/AuthContext";
 import ProtectedRoute from "./components/Auth/ProtectedRoute";
 import LoginForm from "./components/Auth/LoginForm";
 import RegisterForm from "./components/Auth/RegisterForm";
@@ -22,58 +22,58 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <AuthProvider>
-        <Toaster />
-        <Sonner />
+        <Toaster/>
+        <Sonner/>
         <BrowserRouter>
           <Routes>
             {/* Redirect root based on role */}
-            <Route path="/" element={<Navigate to="/movies" replace />} />
+            <Route path="/" element={<Navigate to="/movies" replace/>}/>
 
             {/* Public routes */}
-            <Route path="/login" element={<LoginForm />} />
-            <Route path="/register" element={<RegisterForm />} />
+            <Route path="/login" element={<LoginForm/>}/>
+            <Route path="/register" element={<RegisterForm/>}/>
 
             {/* Protected user routes (block admins) */}
             <Route path="/movies" element={
               <ProtectedRoute blockAdmin>
-                <MoviesPage />
+                <MoviesPage/>
               </ProtectedRoute>
-            } />
+            }/>
             <Route path="/watchlist" element={
               <ProtectedRoute blockAdmin>
-                <WatchlistPage />
+                <WatchlistPage/>
               </ProtectedRoute>
-            } />
+            }/>
             <Route path="/favorites" element={
               <ProtectedRoute blockAdmin>
-                <FavoritesPage />
+                <FavoritesPage/>
               </ProtectedRoute>
-            } />
+            }/>
 
             {/* Protected admin routes */}
             <Route path="/admin" element={
               <ProtectedRoute requireAdmin>
-                <AdminDashboard />
+                <AdminDashboard/>
               </ProtectedRoute>
-            } />
+            }/>
             <Route path="/admin/movies" element={
               <ProtectedRoute requireAdmin>
-                <MoviesManager />
+                <MoviesManager/>
               </ProtectedRoute>
-            } />
+            }/>
             <Route path="/admin/users" element={
               <ProtectedRoute requireAdmin>
-                <UsersManager />
+                <UsersManager/>
               </ProtectedRoute>
-            } />
+            }/>
             <Route path="/admin/directors" element={
               <ProtectedRoute requireAdmin>
-                <DirectorsManager />
+                <DirectorsManager/>
               </ProtectedRoute>
-            } />
+            }/>
 
             {/* Catch-all route */}
-            <Route path="*" element={<NotFound />} />
+            <Route path="*" element={<NotFound/>}/>
           </Routes>
         </BrowserRouter>
       </AuthProvider>

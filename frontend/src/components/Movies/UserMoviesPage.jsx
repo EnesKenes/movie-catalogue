@@ -1,15 +1,17 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, {useCallback, useState} from 'react';
 import Header from '../Layout/Header';
 import Pagination from "../Layout/Pagination";
 import MovieGrid from './MovieGrid';
-import { useAuth } from '../../contexts/AuthContext';
-import { usePagedData } from '../../hooks/usePagedData';
+import {useAuth} from '../../contexts/AuthContext';
+import {usePagedData} from '../../hooks/usePagedData';
 import apiService from '../../services/api';
 
-const UserMoviesPage = ({ listType, icon: Icon, title, description, emptyTitle, emptyDescription
-                          , emptyButtonText, emptyButtonHref, gradientFrom, gradientTo }) => {
+const UserMoviesPage = ({
+                          listType, icon: Icon, title, description, emptyTitle, emptyDescription
+                          , emptyButtonText, emptyButtonHref, gradientFrom, gradientTo
+                        }) => {
 
-  const { user } = useAuth();
+  const {user} = useAuth();
   const [userLists, setUserLists] = useState([]);
   const [error, setError] = useState('');
 
@@ -29,7 +31,7 @@ const UserMoviesPage = ({ listType, icon: Icon, title, description, emptyTitle, 
   } = usePagedData(
     useCallback(async (page, size) => {
       if (!user) return [];
-      
+
       try {
         // Fetch paginated list from API
         const [mainList, otherList] = await Promise.all([
@@ -38,8 +40,11 @@ const UserMoviesPage = ({ listType, icon: Icon, title, description, emptyTitle, 
         ]);
 
         const combinedLists = [
-          ...(Array.isArray(mainList) ? mainList.map(movie => ({ movieId: movie.id, listType })) : []),
-          ...(Array.isArray(otherList) ? otherList.map(movie => ({ movieId: movie.id, listType: listType === 'WATCHLIST' ? 'FAVORITE' : 'WATCHLIST' })) : [])
+          ...(Array.isArray(mainList) ? mainList.map(movie => ({movieId: movie.id, listType})) : []),
+          ...(Array.isArray(otherList) ? otherList.map(movie => ({
+            movieId: movie.id,
+            listType: listType === 'WATCHLIST' ? 'FAVORITE' : 'WATCHLIST'
+          })) : [])
         ];
 
         setUserLists(combinedLists);
@@ -73,31 +78,31 @@ const UserMoviesPage = ({ listType, icon: Icon, title, description, emptyTitle, 
   );
 
   const handleListUpdate = () => refetch();
-  const handleSearch = (newFilters) => { 
+  const handleSearch = (newFilters) => {
     setFilters(newFilters);
     // Trigger refetch by updating dependencies
   };
   const handleClearSearch = () => {
-    const cleared = { searchTerm: '', searchType: 'title', genre: '', year: '' };
+    const cleared = {searchTerm: '', searchType: 'title', genre: '', year: ''};
     setFilters(cleared);
   };
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header/>
       <main className="container mx-auto px-4 py-8">
         <div className="space-y-8">
           <div className="text-center space-y-4">
             <h1 className="flex items-center justify-center gap-3 text-4xl font-bold">
               <div className={`p-2 rounded-full bg-gradient-to-r ${gradientFrom} ${gradientTo} shadow-lg`}>
-                <Icon className="h-8 w-8 text-white" />
+                <Icon className="h-8 w-8 text-white"/>
               </div>
               <span className="bg-clip-text text-transparent bg-gradient-to-r">{title}</span>
             </h1>
             <p className="text-muted-foreground max-w-2xl mx-auto">{description}</p>
             {movies.length > 0 && (
               <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                <Icon className="h-4 w-4" />
+                <Icon className="h-4 w-4"/>
                 <span>{movies.length} movie{movies.length !== 1 ? 's' : ''}</span>
               </div>
             )}

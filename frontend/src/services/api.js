@@ -5,7 +5,7 @@ const API_BASE_URL = '';
 class ApiService {
   constructor() {
     this.baseURL = API_BASE_URL;
-    this.axiosInstance = axios.create({ baseURL: this.baseURL });
+    this.axiosInstance = axios.create({baseURL: this.baseURL});
   }
 
   getToken() {
@@ -22,12 +22,12 @@ class ApiService {
 
   getAuthHeaders() {
     const token = this.getToken();
-    return token ? { Authorization: `Bearer ${token}` } : {};
+    return token ? {Authorization: `Bearer ${token}`} : {};
   }
 
   async request(endpoint, options = {}) {
     const url = endpoint;
-    const headers = { ...this.getAuthHeaders(), ...options.headers };
+    const headers = {...this.getAuthHeaders(), ...options.headers};
 
     let data = options.body || null;
 
@@ -61,7 +61,7 @@ class ApiService {
   async login(username, password) {
     const response = await this.request('/auth/login', {
       method: 'POST',
-      body: { username, password }, // will be JSON-stringified automatically
+      body: {username, password}, // will be JSON-stringified automatically
     });
 
     if (response?.token) {
@@ -98,7 +98,7 @@ class ApiService {
 
   async getPagedUsers(page = 0, size = 10) {
     return this.request(`/api/users/paged`, {
-      params: { page, size }
+      params: {page, size}
     });
   }
 
@@ -113,31 +113,31 @@ class ApiService {
 
   async getPagedMovies(page = 0, size = 10) {
     return this.request(`/api/movies/paged`, {
-      params: { page, size }
+      params: {page, size}
     });
   }
 
   async searchMoviesByTitle(title, page = 0, size = 10) {
     return this.request(`/api/movies/by-title`, {
-      params: { title, page, size }
+      params: {title, page, size}
     });
   }
 
   async searchMoviesByGenre(genre, page = 0, size = 10) {
     return this.request(`/api/movies/by-genre`, {
-      params: { genre, page, size }
+      params: {genre, page, size}
     });
   }
 
   async searchMoviesByYear(year, page = 0, size = 10) {
     return this.request(`/api/movies/by-year`, {
-      params: { year, page, size }
+      params: {year, page, size}
     });
   }
 
   async searchMoviesByDirector(directorName, page = 0, size = 10) {
     return this.request(`/api/movies/by-director`, {
-      params: { directorName, page, size }
+      params: {directorName, page, size}
     });
   }
 
@@ -174,13 +174,13 @@ class ApiService {
 
   async getPagedDirectors(page = 0, size = 10) {
     return this.request(`/api/directors/paged`, {
-      params: { page, size }
+      params: {page, size}
     });
   }
 
   async searchDirectorsByName(name, page = 0, size = 10) {
     return this.request(`/api/directors/by-name`, {
-      params: { name, page, size }
+      params: {name, page, size}
     });
   }
 

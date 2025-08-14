@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import {useCallback, useState} from 'react';
 
 export const usePagination = (initialPageSize = 10) => {
   const [page, setPage] = useState(0);

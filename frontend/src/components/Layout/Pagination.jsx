@@ -1,14 +1,7 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import {Button} from "@/components/ui/button";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue,} from "@/components/ui/select";
 
-export default function Pagination({ page, totalPages, fetchMovies, pageSize, setPageSize }) {
+export default function Pagination({page, totalPages, fetchMovies, pageSize, setPageSize}) {
   const maxVisiblePages = 5;
   const pageNumbers = [];
 
@@ -89,10 +82,10 @@ export default function Pagination({ page, totalPages, fetchMovies, pageSize, se
       {/* Page selector */}
       <Select value={String(page)} onValueChange={(val) => fetchMovies(Number(val))}>
         <SelectTrigger className="w-[140px]">
-          <SelectValue placeholder="Select page" />
+          <SelectValue placeholder="Select page"/>
         </SelectTrigger>
         <SelectContent>
-          {Array.from({ length: totalPages }, (_, i) => (
+          {Array.from({length: totalPages}, (_, i) => (
             <SelectItem key={i} value={String(i)}>
               Page {i + 1}
             </SelectItem>

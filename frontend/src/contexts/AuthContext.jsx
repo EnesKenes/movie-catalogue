@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, {createContext, useContext, useEffect, useState} from 'react';
 import apiService from '../services/api';
 
 const AuthContext = createContext();
@@ -11,7 +11,7 @@ export const useAuth = () => {
   return context;
 };
 
-export const AuthProvider = ({ children }) => {
+export const AuthProvider = ({children}) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -34,10 +34,10 @@ export const AuthProvider = ({ children }) => {
 
   const isTokenValid = (token) => {
     if (!token) return false;
-    
+
     const payload = parseJWT(token);
     if (!payload) return false;
-    
+
     const currentTime = Date.now() / 1000;
     return payload.exp > currentTime;
   };
@@ -51,7 +51,6 @@ export const AuthProvider = ({ children }) => {
     if (!Array.isArray(roles)) return false;
     return roles.some(role => role?.name?.toUpperCase() === 'ADMIN');
   };
-
 
 
   const login = async (username, password) => {
@@ -115,7 +114,6 @@ export const AuthProvider = ({ children }) => {
 
     setLoading(false);
   };
-
 
 
   useEffect(() => {

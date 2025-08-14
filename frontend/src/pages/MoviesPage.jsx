@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, {useEffect, useState} from 'react';
 import Header from "../components/Layout/Header.jsx";
-import { Calendar, User, Film } from 'lucide-react';
+import {Film} from 'lucide-react';
 import Pagination from "../components/Layout/Pagination";
 import apiService from "../services/api";
 import MovieGrid from "../components/Movies/MovieGrid";
@@ -13,7 +13,7 @@ const MoviesPage = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [pageSize, setPageSize] = useState(10); // default 10 items per page
 
-  const { user } = useAuth();
+  const {user} = useAuth();
   const [userLists, setUserLists] = useState([]);
 
   const [filters, setFilters] = useState({
@@ -29,15 +29,20 @@ const MoviesPage = () => {
   }, [user, pageSize]);
 
   const getMoviesFromAPI = async (filters, pageNumber) => {
-    const { searchTerm, searchType, genre, year } = filters;
+    const {searchTerm, searchType, genre, year} = filters;
 
     if (searchTerm) {
       switch (searchType) {
-        case 'title': return apiService.searchMoviesByTitle(searchTerm, pageNumber, pageSize);
-        case 'director': return apiService.searchMoviesByDirector(searchTerm, pageNumber, pageSize);
-        case 'year': return apiService.searchMoviesByYear(searchTerm, pageNumber, pageSize);
-        case 'genre': return apiService.searchMoviesByGenre(searchTerm, pageNumber, pageSize);
-        default: return apiService.getPagedMovies(pageNumber, pageSize);
+        case 'title':
+          return apiService.searchMoviesByTitle(searchTerm, pageNumber, pageSize);
+        case 'director':
+          return apiService.searchMoviesByDirector(searchTerm, pageNumber, pageSize);
+        case 'year':
+          return apiService.searchMoviesByYear(searchTerm, pageNumber, pageSize);
+        case 'genre':
+          return apiService.searchMoviesByGenre(searchTerm, pageNumber, pageSize);
+        default:
+          return apiService.getPagedMovies(pageNumber, pageSize);
       }
     }
     if (year) return apiService.searchMoviesByYear(year, pageNumber, pageSize);
@@ -67,7 +72,7 @@ const MoviesPage = () => {
   };
 
   // Extracted logic
-  const MoviesContent = ({  }) => (
+  const MoviesContent = ({}) => (
     <>
       {!loading && filteredMovies.length > 0 && (
         <Pagination
@@ -101,7 +106,7 @@ const MoviesPage = () => {
           fetchMovies(0, newFilters);
         }}
         onClear={() => {
-          const clearedFilters = { searchTerm: '', searchType: 'title', genre: '', year: '' };
+          const clearedFilters = {searchTerm: '', searchType: 'title', genre: '', year: ''};
           setFilters(clearedFilters);
           fetchMovies(0, clearedFilters);
         }}
@@ -122,7 +127,7 @@ const MoviesPage = () => {
     </>
   );
 
-  const PageHeader = ({ title, description }) => (
+  const PageHeader = ({title, description}) => (
     <div className="text-center space-y-4">
       <h1 className="text-4xl font-bold text-foreground mt-1.5">
         <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-blue-700">{title}</span>
@@ -141,8 +146,8 @@ const MoviesPage = () => {
       ]);
 
       const combinedLists = [
-        ...(Array.isArray(favorites) ? favorites.map(movie => ({ movieId: movie.id, listType: 'FAVORITE' })) : []),
-        ...(Array.isArray(watchlist) ? watchlist.map(movie => ({ movieId: movie.id, listType: 'WATCHLIST' })) : []),
+        ...(Array.isArray(favorites) ? favorites.map(movie => ({movieId: movie.id, listType: 'FAVORITE'})) : []),
+        ...(Array.isArray(watchlist) ? watchlist.map(movie => ({movieId: movie.id, listType: 'WATCHLIST'})) : []),
       ];
 
       setUserLists(combinedLists);
@@ -167,7 +172,7 @@ const MoviesPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      <Header/>
 
       <PageHeader
         title="Discover Movies"
@@ -175,7 +180,7 @@ const MoviesPage = () => {
       />
 
       <main className="container mx-auto px-4 py-8">
-        <MoviesContent />
+        <MoviesContent/>
       </main>
     </div>
   );
