@@ -39,7 +39,8 @@ public class WebConfig implements WebMvcConfigurer {
             CorsConfiguration config = new CorsConfiguration();
             config.setAllowedOrigins(List.of(
                     "http://localhost:3000",
-                    "http://192.168.1.24:3000"
+                    "http://192.168.1.24:3000",
+                    "capacitor://localhost"        // mobile app
             ));
             config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
             config.setAllowedHeaders(List.of("*"));
