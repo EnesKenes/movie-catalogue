@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MoviePortal</string>
+    <string name="title_activity_main">MoviePortal</string>
+    <string name="package_name">com.movieportal.app</string>
+    <string name="custom_url_scheme">com.movieportal.app</string>
+</resources>
