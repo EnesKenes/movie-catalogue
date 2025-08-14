@@ -18,8 +18,11 @@ public abstract class MovieMapper {
     @Autowired
     protected DirectorRepository directorRepository;
 
-    @Value("${app.base-url}")
-    private String baseUrl;
+    @Autowired
+    protected String dynamicBaseUrl; // <-- inject our dynamic bean
+
+//    @Value("${app.base-url}")
+//    private String baseUrl;
 
     @Mapping(target = "directorDTO", source = "director", qualifiedByName = "directorToDirectorDTO")
     @Mapping(target = "imagePath", source = "imagePath", qualifiedByName = "prependBaseUrlToImagePath")
@@ -48,6 +51,6 @@ public abstract class MovieMapper {
     String prependBaseUrlToImagePath(String imagePath) {
         if (imagePath == null || imagePath.isEmpty()) return null;
         if (imagePath.startsWith("http")) return imagePath;
-        return baseUrl + imagePath;
+        return dynamicBaseUrl + imagePath;
     }
 }
