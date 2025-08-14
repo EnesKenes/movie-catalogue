@@ -1,6 +1,7 @@
 package com.example.finalproject.controller;
 
 import com.example.finalproject.dto.DirectorDTO;
+import com.example.finalproject.dto.MovieDTO;
 import com.example.finalproject.service.DirectorService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -103,6 +104,16 @@ public class DirectorController {
             @RequestParam(defaultValue = "10") int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<DirectorDTO> directors = directorService.findAll(pageable);
+        return ResponseEntity.ok(directors);
+    }
+
+    @GetMapping("/by-name")
+    public ResponseEntity<Page<DirectorDTO>> findByNamePaged(
+            @RequestParam String title,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<DirectorDTO> directors = directorService.findByName(title, pageable);
         return ResponseEntity.ok(directors);
     }
 
