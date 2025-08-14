@@ -21,12 +21,12 @@ const ProtectedRoute = ({children, requireAdmin = false, blockAdmin = false}) =>
     return <Navigate to="/login" state={{from: location}} replace/>;
   }
 
-  // If admin is required but user isn't admin → send to movies
+  // If admin is required but user isn't admin, send to movies
   if (requireAdmin && !user.isAdmin) {
     return <Navigate to="/movies" replace/>;
   }
 
-  // If admin is blocked but user is admin → send to admin dashboard
+  // If admin is blocked but user is admin, send to admin dashboard
   if (blockAdmin && user.isAdmin) {
     return <Navigate to="/admin" replace/>;
   }

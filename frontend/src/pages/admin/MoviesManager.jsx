@@ -20,7 +20,7 @@ import {useEntityManagement} from "../../hooks/useEntityManagement";
 const MoviesManager = () => {
   const {toast} = useToast();
 
-  // Use custom hooks for pagination and entity management
+  // custom hooks for pagination and entity management
   const {
     data: movies,
     loading,

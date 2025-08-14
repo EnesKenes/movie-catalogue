@@ -28,8 +28,7 @@ import Pagination from '../../components/Layout/Pagination';
 const UsersManager = () => {
   const {toast} = useToast();
 
-
-  // Use custom hooks for pagination and entity management
+  // custom hooks for pagination and entity management
   const {
     data: users,
     loading,
@@ -54,6 +53,8 @@ const UsersManager = () => {
   const [editedUsername, setEditedUsername] = useState('');
   const [editedRoles, setEditedRoles] = useState([]);
   const [newUser, setNewUser] = useState({username: '', password: '', roles: []});
+  const [detailsUser, setDetailsUser] = useState(null);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   const ROLE_IDS = {
     USER: 1,
@@ -302,6 +303,43 @@ const UsersManager = () => {
               </CardContent>
             </Card>
           )}
+
+          {/* User Details Dialog */}
+          <Dialog open={isDetailsOpen} onOpenChange={setIsDetailsOpen}>
+            <DialogContent className="max-w-md">
+              <DialogHeader>
+                <DialogTitle>User Details</DialogTitle>
+              </DialogHeader>
+              {detailsUser && (
+                <div className="space-y-3">
+                  <div>
+                    <span className="text-sm text-muted-foreground">Username</span>
+                    <div className="font-medium text-foreground">{detailsUser.username}</div>
+                  </div>
+                  <div>
+                    <span className="text-sm text-muted-foreground">User ID</span>
+                    <div className="font-medium text-foreground">{detailsUser.id}</div>
+                  </div>
+                  <div>
+                    <span className="text-sm text-muted-foreground">Roles</span>
+                    <div className="flex gap-1 flex-wrap mt-1">
+                      {(detailsUser.roles || []).map((role) => (
+                        <Badge key={role.id} variant={role.name === 'ADMIN' ? 'default' : 'secondary'} className="text-xs">
+                          {role.name}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                  {detailsUser.createdAt && (
+                    <div>
+                      <span className="text-sm text-muted-foreground">Joined</span>
+                      <div className="font-medium text-foreground">{new Date(detailsUser.createdAt).toLocaleString()}</div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
 
           {/* Edit User Dialog */}
           <Dialog open={!!editUser} onOpenChange={(open) => !open && setEditUser(null)}>

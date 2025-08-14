@@ -43,7 +43,7 @@ export const usePagination = (initialPageSize = 10) => {
     page,
     totalPages,
     pageSize,
-    totalElements, // <-- expose it
+    totalElements,
     setPageSize,
     updatePagination,
     goToPage,

@@ -28,7 +28,7 @@ import Pagination from '../../components/Layout/Pagination';
 const DirectorsManager = () => {
   const {toast} = useToast();
 
-  // Use custom hooks for pagination and entity management
+  // custom hooks for pagination and entity management
   const {
     data: directors,
     loading,
