@@ -12,6 +12,7 @@ public interface DirectorMapper {
 
     // ignore movies to avoid infinite recursion
     @Mapping(target = "movies", ignore = true)
-    @Mapping(target = "id", ignore = true)      // don't copy id from DTO
+    @Mapping(target = "id", ignore = true)
+    // don't copy id from DTO
     Director toDirector(DirectorDTO directorDTO);
 }

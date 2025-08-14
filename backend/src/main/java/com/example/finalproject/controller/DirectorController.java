@@ -17,8 +17,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("/api/directors")
 @Tag(name = "Directors", description = "Operations related to directors")
@@ -97,7 +95,7 @@ public class DirectorController {
                     )
             )
     })
-    @GetMapping
+    @GetMapping("/paged")
     public ResponseEntity<Page<DirectorDTO>> findAll(
             @Parameter(description = "Page number (0..N)", example = "0")
             @RequestParam(defaultValue = "0") int page,

@@ -11,7 +11,6 @@ import org.springframework.util.CollectionUtils;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class RoleServiceImpl implements RoleService {
@@ -24,11 +23,11 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     @Transactional
-    public void checkAndCreateRoles(){
+    public void checkAndCreateRoles() {
 
         List<String> roleNames = Arrays.stream(SystemRole.values()).map(SystemRole::name).toList();
 
-        if(CollectionUtils.isEmpty(roleNames)){
+        if (CollectionUtils.isEmpty(roleNames)) {
             return;
         }
 

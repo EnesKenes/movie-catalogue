@@ -19,8 +19,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class MovieServiceImpl implements MovieService {
@@ -40,7 +38,8 @@ public class MovieServiceImpl implements MovieService {
             Files.createDirectories(this.imageStorageLocation);
         } catch (Exception ex) {
             throw new RuntimeException("Could not create directory for storing images", ex);
-        }    }
+        }
+    }
 
     @Override
     @Transactional
@@ -137,7 +136,6 @@ public class MovieServiceImpl implements MovieService {
         Movie saved = movieRepository.save(updatedMovie);
         return movieMapper.toMovieDTO(saved);
     }
-
 
 
     @Override

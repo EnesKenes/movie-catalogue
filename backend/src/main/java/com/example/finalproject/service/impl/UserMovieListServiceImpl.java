@@ -1,14 +1,16 @@
 package com.example.finalproject.service.impl;
 
 import com.example.finalproject.dto.MovieDTO;
-import com.example.finalproject.entity.*;
+import com.example.finalproject.entity.ListType;
+import com.example.finalproject.entity.Movie;
+import com.example.finalproject.entity.User;
+import com.example.finalproject.entity.UserMovieList;
 import com.example.finalproject.exception.ResourceNotFoundException;
 import com.example.finalproject.mapper.MovieMapper;
 import com.example.finalproject.repository.MovieRepository;
 import com.example.finalproject.repository.UserMovieListRepository;
 import com.example.finalproject.repository.UserRepository;
 import com.example.finalproject.service.UserMovieListService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

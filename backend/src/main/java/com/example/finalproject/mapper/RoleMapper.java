@@ -9,6 +9,7 @@ import org.mapstruct.Mapper;
 public interface RoleMapper {
 
     RoleDTO toDTO(Role role);
+
     Role toEntity(RoleDTO dto);
 
 }

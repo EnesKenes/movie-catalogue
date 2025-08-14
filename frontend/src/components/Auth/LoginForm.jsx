@@ -37,12 +37,13 @@ const LoginForm = () => {
       } else {
         navigate('/movies');
       }
+
     } catch (err) {
-      setError(err.message || 'Login failed. Please check your credentials.');
+      setError(err?.message ?? 'Login failed. Please check your credentials.');
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: err.message || "Please check your credentials and try again.",
+        description: err?.message ?? "Please check your credentials and try again.",
       });
     } finally {
       setLoading(false);
@@ -64,9 +65,7 @@ const LoginForm = () => {
 
         <Card className="bg-gradient-card border-border shadow-xl shadow-black/25 rounded-2xl">
           <CardHeader className="space-y-2">
-            {/* Back to original size for Sign In */}
             <CardTitle className="text-2xl text-center font-bold tracking-wide">Sign In</CardTitle>
-            {/* Smaller description */}
             <CardDescription className="text-center text-muted-foreground text-sm">
               Enter your credentials to access your account
             </CardDescription>
@@ -88,6 +87,8 @@ const LoginForm = () => {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required
+                  autoComplete="off"
+                  spellCheck={false}
                   className="px-4 py-3 rounded-xl transition-shadow duration-300 focus:shadow-glow-accent"
                 />
               </div>
@@ -102,6 +103,8 @@ const LoginForm = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
+                    autoComplete="new-password" // browsers treats "off" differently for passwords
+                    spellCheck={false}
                     className="pr-12 px-4 py-3 rounded-xl transition-shadow duration-300 focus:shadow-glow-accent"
                   />
                   <Button

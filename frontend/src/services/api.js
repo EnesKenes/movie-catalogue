@@ -173,7 +173,7 @@ class ApiService {
   }
 
   async getPagedDirectors(page = 0, size = 10) {
-    return this.request(`/api/directors`, {
+    return this.request(`/api/directors/paged`, {
       params: { page, size }
     });
   }

@@ -1,7 +1,7 @@
 package com.example.finalproject.controller;
 
-import com.example.finalproject.dto.UserDTO;
 import com.example.finalproject.dto.ErrorResponseDTO;
+import com.example.finalproject.dto.UserDTO;
 import com.example.finalproject.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -175,7 +175,7 @@ public class UserController {
 
     @Operation(
             summary = "Update user by username",
-            description = "Updates the details of the user with the specified username."
+            description = "Updates the username, password, and roles of the user if provided."
     )
     @ApiResponses({
             @ApiResponse(
