@@ -1,4 +1,3 @@
-// Uygulama çalışmadan önce çalışır (run)
 
 package com.example.finalproject.config;
 

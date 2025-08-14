@@ -165,7 +165,7 @@ const AdminDashboard = () => {
       <main className="container mx-auto px-4 py-8">
         <div className="space-y-8">
           {/* Welcome Header */}
-          <div className="text-center space-y-4">
+          <div className="text-center space-y-4 pb-4">
             <h1 className="text-4xl font-bold text-foreground mt-1.5">
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-blue-700">
                 Admin Dashboard
