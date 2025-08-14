@@ -1,14 +1,18 @@
-import {useLocation} from "react-router-dom";
-import {useEffect, useState} from "react";
+import { useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 const NotFound = () => {
     const location = useLocation();
-    const [catUrl, setCatUrl] = useState<string | null>(null);
+    const [catUrl, setCatUrl] = useState(null);
     const [imgLoaded, setImgLoaded] = useState(false);
 
     const params = new URLSearchParams(location.search);
-    const code = Number(params.get("code")) || (location.state as any)?.code || 404;
-    const message = params.get("message") || (location.state as any)?.message || "Oops! Page not found";
+    const code =
+        Number(params.get("code")) || (location.state && location.state.code) || 404;
+    const message =
+        params.get("message") ||
+        (location.state && location.state.message) ||
+        "Oops! Page not found";
 
     useEffect(() => {
         console.error("Error page:", code, message, "Path:", location.pathname);
