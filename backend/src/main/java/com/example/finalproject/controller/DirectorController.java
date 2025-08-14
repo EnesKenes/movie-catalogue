@@ -1,7 +1,6 @@
 package com.example.finalproject.controller;
 
 import com.example.finalproject.dto.DirectorDTO;
-import com.example.finalproject.dto.MovieDTO;
 import com.example.finalproject.service.DirectorService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

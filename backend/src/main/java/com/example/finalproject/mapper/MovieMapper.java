@@ -9,7 +9,6 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 
 @Mapper(componentModel = "spring")
 public abstract class MovieMapper {
@@ -19,7 +18,7 @@ public abstract class MovieMapper {
     protected DirectorRepository directorRepository;
 
     @Autowired
-    protected String dynamicBaseUrl; // <-- inject our dynamic bean
+    protected String dynamicBaseUrl;
 
 //    @Value("${app.base-url}")
 //    private String baseUrl;
