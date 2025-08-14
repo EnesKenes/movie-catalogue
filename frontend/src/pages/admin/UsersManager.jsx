@@ -3,7 +3,7 @@ import {Card, CardContent} from '../../components/ui/card';
 import {Button} from '../../components/ui/button';
 import {Input} from '../../components/ui/input';
 import {Badge} from '../../components/ui/badge';
-import {Calendar, Plus, Shield, Trash2, User, Users} from "lucide-react";
+import {Plus, Shield, Trash2, User, Users} from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -222,15 +222,6 @@ const UsersManager = () => {
                             ))}
                           </div>
                         </div>
-                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                          <span>ID: {user.id}</span>
-                          {user.createdAt && (
-                            <div className="flex items-center gap-1">
-                              <Calendar className="h-3 w-3"/>
-                              <span>Joined {new Date(user.createdAt).toLocaleDateString()}</span>
-                            </div>
-                          )}
-                        </div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -330,12 +321,6 @@ const UsersManager = () => {
                       ))}
                     </div>
                   </div>
-                  {detailsUser.createdAt && (
-                    <div>
-                      <span className="text-sm text-muted-foreground">Joined</span>
-                      <div className="font-medium text-foreground">{new Date(detailsUser.createdAt).toLocaleString()}</div>
-                    </div>
-                  )}
                 </div>
               )}
             </DialogContent>
