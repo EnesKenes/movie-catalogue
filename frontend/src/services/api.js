@@ -204,12 +204,6 @@ class ApiService {
     });
   }
 
-  async deleteDirectorByName(name) {
-    return this.request(`/api/directors/name/${encodeURIComponent(name)}`, {
-      method: 'DELETE',
-    });
-  }
-
   // Movie Lists
   async getUserList(userId, listType) {
     return this.request(`/api/lists/${userId}/${listType}`);

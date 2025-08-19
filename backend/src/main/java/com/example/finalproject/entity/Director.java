@@ -9,7 +9,7 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.Set;
 
-@EqualsAndHashCode(callSuper = true)
+@EqualsAndHashCode(callSuper = true, onlyExplicitlyIncluded = true)
 @Data
 @SuperBuilder
 @NoArgsConstructor
@@ -22,8 +22,7 @@ public class Director extends BaseEntity {
     @EqualsAndHashCode.Include
     private String name;
 
-    @EqualsAndHashCode.Exclude
-    @OneToMany(mappedBy = "director", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "director", cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Movie> movies;
 
 }

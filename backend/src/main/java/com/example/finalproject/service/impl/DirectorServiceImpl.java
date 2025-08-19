@@ -2,9 +2,13 @@ package com.example.finalproject.service.impl;
 
 import com.example.finalproject.dto.DirectorDTO;
 import com.example.finalproject.entity.Director;
+import com.example.finalproject.entity.Movie;
+import com.example.finalproject.entity.UserMovieList;
 import com.example.finalproject.exception.ResourceNotFoundException;
 import com.example.finalproject.mapper.DirectorMapper;
 import com.example.finalproject.repository.DirectorRepository;
+import com.example.finalproject.repository.MovieRepository;
+import com.example.finalproject.repository.UserMovieListRepository;
 import com.example.finalproject.service.DirectorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -12,16 +16,24 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class DirectorServiceImpl implements DirectorService {
 
     private final DirectorRepository directorRepository;
     private final DirectorMapper directorMapper;
+    private final UserMovieListRepository userMovieListRepository;
+    private final MovieRepository movieRepository;
 
     @Autowired
-    public DirectorServiceImpl(DirectorRepository directorRepository, DirectorMapper directorMapper) {
+    public DirectorServiceImpl(DirectorRepository directorRepository, DirectorMapper directorMapper
+            , UserMovieListRepository userMovieListRepository, MovieRepository movieRepository) {
+
         this.directorRepository = directorRepository;
         this.directorMapper = directorMapper;
+        this.userMovieListRepository = userMovieListRepository;
+        this.movieRepository = movieRepository;
     }
 
     @Override
@@ -68,16 +80,14 @@ public class DirectorServiceImpl implements DirectorService {
                 .orElseThrow(() -> new ResourceNotFoundException("Director with id " + id + " not found!"));
     }
 
-
     @Override
     @Transactional
     public void deleteDirectorById(long id) {
-        directorRepository.deleteById(id);
+        Director director = directorRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Director not found with id: " + id));
+
+        userMovieListRepository.deleteAllByDirector(director);
+        directorRepository.delete(director);
     }
 
-    @Override
-    @Transactional
-    public void deleteDirectorByName(String name) {
-        directorRepository.deleteByName(name);
-    }
 }

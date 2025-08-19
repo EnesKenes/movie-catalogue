@@ -3,10 +3,12 @@ package com.example.finalproject.service.impl;
 import com.example.finalproject.dto.MovieDTO;
 import com.example.finalproject.entity.Director;
 import com.example.finalproject.entity.Movie;
+import com.example.finalproject.entity.UserMovieList;
 import com.example.finalproject.exception.ResourceNotFoundException;
 import com.example.finalproject.mapper.MovieMapper;
 import com.example.finalproject.repository.DirectorRepository;
 import com.example.finalproject.repository.MovieRepository;
+import com.example.finalproject.repository.UserMovieListRepository;
 import com.example.finalproject.service.MovieService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -19,20 +21,25 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 
 @Service
 public class MovieServiceImpl implements MovieService {
 
     private final MovieRepository movieRepository;
     private final DirectorRepository directorRepository;
+    private final UserMovieListRepository userMovieListRepository;
     private final MovieMapper movieMapper;
     private final Path imageStorageLocation;
 
     @Autowired
-    public MovieServiceImpl(MovieRepository movieRepository, DirectorRepository directorRepository, MovieMapper movieMapper) {
+    public MovieServiceImpl(MovieRepository movieRepository, DirectorRepository directorRepository
+            , MovieMapper movieMapper, UserMovieListRepository userMovieListRepository) {
+
         this.movieRepository = movieRepository;
         this.directorRepository = directorRepository;
         this.movieMapper = movieMapper;
+        this.userMovieListRepository = userMovieListRepository;
         this.imageStorageLocation = Paths.get("movie-images").toAbsolutePath().normalize();
         try {
             Files.createDirectories(this.imageStorageLocation);
@@ -137,20 +144,44 @@ public class MovieServiceImpl implements MovieService {
         return movieMapper.toMovieDTO(saved);
     }
 
-
     @Override
     @Transactional
     public void deleteMovieById(long id) {
         Movie movie = movieRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie not found with id: " + id));
 
+        // 1. Delete dependent UserMovieList entries
+        List<UserMovieList> userMovieLists = userMovieListRepository.findByMovie(movie);
+        userMovieListRepository.deleteAll(userMovieLists);
+        userMovieListRepository.flush();
+
+        // 2. Delete the image file if it exists
+        if (movie.getImagePath() != null) {
+            try {
+                // remove leading /images/ to get the file name
+                String fileName = Paths.get(movie.getImagePath()).getFileName().toString();
+                Path filePath = Paths.get("movie-images").resolve(fileName).toAbsolutePath();
+                Files.deleteIfExists(filePath);
+            } catch (Exception e) {
+                // optional: log a warning instead of throwing, so deletion isn't blocked
+                System.err.println("Could not delete movie image: " + e.getMessage());
+            }
+        }
+
+        // 3. Delete the movie itself
         movieRepository.delete(movie);
     }
 
+
     @Override
+    @Transactional
     public void deleteMovieByTitle(String title) {
         Movie movie = movieRepository.findByTitle(title)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie not found with title: " + title));
+
+        List<UserMovieList> userMovieLists = userMovieListRepository.findByMovie(movie);
+        userMovieListRepository.deleteAll(userMovieLists);
+        userMovieListRepository.flush();
 
         movieRepository.delete(movie);
     }

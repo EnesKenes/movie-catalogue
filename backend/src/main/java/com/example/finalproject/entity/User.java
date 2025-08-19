@@ -10,7 +10,7 @@ import lombok.experimental.SuperBuilder;
 
 import java.util.Set;
 
-@EqualsAndHashCode(callSuper = true)
+@EqualsAndHashCode(callSuper = true, onlyExplicitlyIncluded = true)
 @Data
 @SuperBuilder
 @NoArgsConstructor
@@ -23,11 +23,9 @@ public class User extends BaseEntity {
     @EqualsAndHashCode.Include
     private String username;
 
-    @EqualsAndHashCode.Exclude
     @Column(nullable = false)
     private String password;
 
-    @EqualsAndHashCode.Exclude
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "users_roles",
@@ -36,7 +34,6 @@ public class User extends BaseEntity {
     )
     private Set<Role> roles;
 
-    @EqualsAndHashCode.Exclude
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private Set<UserMovieList> userMovieLists;
 }

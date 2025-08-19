@@ -259,35 +259,4 @@ public class DirectorController {
         return ResponseEntity.noContent().build();
     }
 
-    @Operation(
-            summary = "Delete director by name",
-            description = "Deletes the director with the specified name. Only accessible to Admin."
-    )
-    @ApiResponses({
-            @ApiResponse(
-                    responseCode = "204",
-                    description = "Director successfully deleted"
-            ),
-            @ApiResponse(
-                    responseCode = "404",
-                    description = "Director not found",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Internal server error",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            )
-    })
-    @DeleteMapping("/name/{name}")
-    public ResponseEntity<Void> deleteDirectorByName(@PathVariable String name) {
-        directorService.deleteDirectorByName(name);
-        return ResponseEntity.noContent().build();
-    }
 }

@@ -1,5 +1,6 @@
 package com.example.finalproject.repository;
 
+import com.example.finalproject.entity.Director;
 import com.example.finalproject.entity.Movie;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -29,5 +30,7 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
     Page<Movie> findByGenreContainingIgnoreCase(String genre, Pageable pageable);
 
     Page<Movie> findByYear(int year, Pageable pageable);
+
+    List<Movie> findByDirector(Director director);
 
 }

@@ -1,6 +1,8 @@
 package com.example.finalproject.repository;
 
+import com.example.finalproject.entity.Director;
 import com.example.finalproject.entity.ListType;
+import com.example.finalproject.entity.Movie;
 import com.example.finalproject.entity.UserMovieList;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -29,4 +31,14 @@ public interface UserMovieListRepository extends JpaRepository<UserMovieList, Lo
 
     Set<Long> findIdsByUserId(Long userId);
 
+    List<UserMovieList> findByMovie(Movie movie);
+
+    void deleteByMovie(Movie movie);
+
+    @Modifying
+    @Query("DELETE FROM UserMovieList u WHERE u.movie IN (SELECT m FROM Movie m WHERE m.director = :director)")
+    void deleteAllByDirector(@Param("director") Director director);
+
+
 }
+

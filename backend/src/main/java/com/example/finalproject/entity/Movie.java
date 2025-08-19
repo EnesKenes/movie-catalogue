@@ -7,7 +7,7 @@ import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
-@EqualsAndHashCode(callSuper = true)
+@EqualsAndHashCode(callSuper = true, onlyExplicitlyIncluded = true)
 @Data
 @SuperBuilder
 @NoArgsConstructor
@@ -19,24 +19,18 @@ public class Movie extends BaseEntity {
     @EqualsAndHashCode.Include
     private Long id;  // inherited
 
-    @EqualsAndHashCode.Exclude
     @Column(nullable = false)
     private String title;
 
-    @EqualsAndHashCode.Exclude
     private String genre;
 
-    @EqualsAndHashCode.Exclude
     private int year;
 
-    @EqualsAndHashCode.Exclude
     private String imagePath;
 
-    @EqualsAndHashCode.Exclude
     private String description;
 
     @ManyToOne
-    @EqualsAndHashCode.Exclude
     @JoinColumn(name = "director_id")
     private Director director;
 

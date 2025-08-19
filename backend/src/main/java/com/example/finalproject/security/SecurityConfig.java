@@ -4,6 +4,7 @@ import com.example.finalproject.service.impl.CustomUserDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -47,7 +48,7 @@ public class SecurityConfig {
                 .cors(AbstractHttpConfigurer::disable)
                 .userDetailsService(customUserDetailService)
                 .authorizeHttpRequests(auth -> auth
-                        // swagger paths
+                        // swagger & public paths
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**",
@@ -55,15 +56,31 @@ public class SecurityConfig {
                                 "/swagger-resources/**",
                                 "/webjars/**",
                                 "/v2/api-docs",
-                                "/api/users",    // for registration, might move this method to auth controller
                                 "/images/**",
                                 "/api/health"
                         ).permitAll()
+
+                        // authentication
                         .requestMatchers("/auth/login").permitAll()
+
+                        // registration (open only if you allow self-signup)
+                        .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
+
+                        // USER & ADMIN access (viewing movies, lists)
+                        .requestMatchers(HttpMethod.GET, "/api/movies/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/api/lists/**").hasAnyRole("USER", "ADMIN")
+
+                        // ADMIN-only access (managing users, movies, directors)
+                        .requestMatchers("/api/users/**").hasRole("ADMIN")
+                        .requestMatchers("/api/movies/**").hasRole("ADMIN")
+                        .requestMatchers("/api/directors/**").hasRole("ADMIN")
+
+                        // everything else requires authentication
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
+
 }
