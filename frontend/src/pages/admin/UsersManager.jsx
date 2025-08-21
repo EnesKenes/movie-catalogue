@@ -25,6 +25,81 @@ import SearchBar from "../../components/Movies/SearchBar.jsx";
 import UserForm from "../../components/Forms/UserForm.jsx";
 import Pagination from '../../components/Layout/Pagination';
 
+// Might need to change this for future changes
+const ROLE_IDS = {USER: 1, ADMIN: 2};
+const ROLE_NAMES = ['USER', 'ADMIN'];
+
+// Reusable component: Roles Badge
+const RoleBadges = ({roles, onToggle, isEditable = false}) => {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {roles.map(roleName => {
+        const hasRole = roles.some(r => r.name === roleName || r === roleName);
+        return (
+          <Badge
+            key={roleName}
+            variant={hasRole ? 'default' : 'secondary'}
+            className={isEditable ? "cursor-pointer select-none" : "text-xs"}
+            onClick={isEditable ? () => onToggle(roleName) : undefined}
+          >
+            {roleName === 'ADMIN' && !isEditable && <Shield className="h-3 w-3 mr-1"/>}
+            {roleName}
+          </Badge>
+        );
+      })}
+    </div>
+  );
+};
+
+// Reusable component: User Card
+const UserCard = ({user, onEdit, onDelete, onViewDetails}) => {
+  const isAdmin = user.roles?.some(role => role.name === 'ADMIN');
+  return (
+    <Card key={user.id} className="bg-gradient-card border-border">
+      <CardContent className="p-6">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-gradient-secondary rounded-full flex items-center justify-center">
+              <User className="h-6 w-6 text-muted-foreground"/>
+            </div>
+            <div className="space-y-1">
+              <div className="flex items-center gap-1">
+                <h3 className="text-lg font-semibold text-foreground">{user.username}</h3>
+                <RoleBadges roles={user.roles.map(r => r.name)}/>
+              </div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" onClick={() => onViewDetails(user)}>View Details</Button>
+            <Button variant="outline" size="sm" onClick={() => onEdit(user)}>Edit</Button>
+            {!isAdmin && (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="outline" size="sm" className="text-destructive hover:text-destructive">
+                    <Trash2 className="h-4 w-4 mr-1"/> Delete
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Delete User</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Are you sure you want to delete user "{user.username}"? This action cannot be undone.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction onClick={() => onDelete(user.username)}>Delete</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            )}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+};
+
 const UsersManager = () => {
   const {toast} = useToast();
 
@@ -55,11 +130,6 @@ const UsersManager = () => {
   const [newUser, setNewUser] = useState({username: '', password: '', roles: []});
   const [detailsUser, setDetailsUser] = useState(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-
-  const ROLE_IDS = {
-    USER: 1,
-    ADMIN: 2
-  };
 
   const handleDeleteUser = async (username) => {
     try {
@@ -111,20 +181,15 @@ const UsersManager = () => {
     }
   };
 
-  const filteredUsers = applyFilters(users);
-
   const toggleRole = (roleName, isEdit = false) => {
-    if (isEdit) {
-      const hasRole = editedRoles.some(r => r.name === roleName);
-      setEditedRoles(hasRole ? editedRoles.filter(r => r.name !== roleName) : [...editedRoles, {name: roleName}]);
-    } else {
-      const hasRole = newUser.roles.some(r => r.name === roleName);
-      setNewUser({
-        ...newUser,
-        roles: hasRole ? newUser.roles.filter(r => r.name !== roleName) : [...newUser.roles, {name: roleName}]
-      });
-    }
+    const state = isEdit ? editedRoles : newUser.roles;
+    const setter = isEdit ? setEditedRoles : (val) => setNewUser(prev => ({...prev, roles: val}));
+
+    const hasRole = state.some(r => r.name === roleName);
+    setter(hasRole ? state.filter(r => r.name !== roleName) : [...state, {name: roleName}]);
   };
+
+  const filteredUsers = applyFilters(users);
 
   if (loading) {
     return (
@@ -146,7 +211,8 @@ const UsersManager = () => {
       <Header/>
       <main className="container mx-auto px-4 py-8">
         <div className="space-y-6">
-          {/* Header */}
+
+          {/* Sub-header & Add User */}
           <div className="flex items-center justify-between mb-4">
             <div className="space-y-1.5">
               <h1 className="text-3xl font-bold text-foreground">Users Manager</h1>
@@ -190,6 +256,7 @@ const UsersManager = () => {
             />
           )}
 
+          {/* Search Bar */}
           <SearchBar
             onSearch={(newFilters) => setFilters(newFilters)}
             onClear={() => setFilters({searchTerm: '', searchType: 'title', genre: '', year: ''})}
@@ -199,75 +266,20 @@ const UsersManager = () => {
           {/* Users List */}
           <div className="space-y-1">
             {filteredUsers.map(user => (
-              <Card key={user.id} className="bg-gradient-card border-border">
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 bg-gradient-secondary rounded-full flex items-center justify-center">
-                        <User className="h-6 w-6 text-muted-foreground"/>
-                      </div>
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-1">
-                          <h3 className="text-lg font-semibold text-foreground">{user.username}</h3>
-                          {(user.roles || []).map(role => (
-                            <Badge
-                              key={role.id}
-                              variant={role.name === 'ADMIN' ? 'default' : 'secondary'}
-                              className="text-xs"
-                            >
-                              {role.name === 'ADMIN' && <Shield className="h-3 w-3 mr-1" />}
-                              {role.name}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button variant="outline" size="sm" onClick={() => {
-                        setDetailsUser(user);
-                        setIsDetailsOpen(true);
-                      }}>
-                        View Details
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          setEditUser(user);
-                          setEditedUsername(user.username);
-                          setEditedRoles(user.roles.map(r => ({name: r.name})));
-                        }}
-                      >
-                        Edit
-                      </Button>
-                      {!user.roles?.some(role => role.name === 'ADMIN') && (
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
-                            <Button variant="outline" size="sm" className="text-destructive hover:text-destructive">
-                              <Trash2 className="h-4 w-4 mr-1"/> Delete
-                            </Button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Delete User</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                Are you sure you want to delete user "{user.username}"? This action cannot be undone.
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction onClick={() => handleDeleteUser(user.username)}>
-                                Delete
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
-                      )}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+              <UserCard
+                key={user.id}
+                user={user}
+                onEdit={(u) => {
+                  setEditUser(u);
+                  setEditedUsername(u.username);
+                  setEditedRoles(u.roles.map(r => ({name: r.name})));
+                }}
+                onDelete={handleDeleteUser}
+                onViewDetails={(u) => {
+                  setDetailsUser(u);
+                  setIsDetailsOpen(true);
+                }}
+              />
             ))}
           </div>
 
@@ -282,6 +294,7 @@ const UsersManager = () => {
             />
           )}
 
+          {/* No Users */}
           {filteredUsers.length === 0 && (
             <Card className="bg-gradient-card border-border">
               <CardContent className="p-12 text-center">
@@ -300,26 +313,18 @@ const UsersManager = () => {
               <DialogHeader>
                 <DialogTitle>User Details</DialogTitle>
               </DialogHeader>
-              {detailsUser && (
+              {!!detailsUser && (
                 <div className="space-y-3">
-                  <div>
-                    <span className="text-sm text-muted-foreground">Username</span>
-                    <div className="font-medium text-foreground">{detailsUser.username}</div>
-                  </div>
-                  <div>
-                    <span className="text-sm text-muted-foreground">User ID</span>
-                    <div className="font-medium text-foreground">{detailsUser.id}</div>
-                  </div>
+                  {['Username', 'User ID'].map((label) => (
+                    <div key={label}>
+                      <span className="text-sm text-muted-foreground">{label}</span>
+                      <div
+                        className="font-medium text-foreground">{label === 'Username' ? detailsUser.username : detailsUser.id}</div>
+                    </div>
+                  ))}
                   <div>
                     <span className="text-sm text-muted-foreground">Roles</span>
-                    <div className="flex gap-1 flex-wrap mt-1">
-                      {(detailsUser.roles || []).map((role) => (
-                        <Badge key={role.id} variant={role.name === 'ADMIN' ? 'default' : 'secondary'}
-                               className="text-xs">
-                          {role.name}
-                        </Badge>
-                      ))}
-                    </div>
+                    <RoleBadges roles={detailsUser.roles.map(r => r.name)}/>
                   </div>
                 </div>
               )}
@@ -332,7 +337,7 @@ const UsersManager = () => {
               <DialogHeader>
                 <DialogTitle>Edit User</DialogTitle>
               </DialogHeader>
-              {editUser && (
+              {!!editUser && (
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-muted-foreground mb-1">Username</label>
@@ -340,21 +345,7 @@ const UsersManager = () => {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-muted-foreground mb-1">Roles</label>
-                    <div className="flex flex-wrap gap-2">
-                      {['USER', 'ADMIN'].map(roleName => {
-                        const hasRole = editedRoles.some(r => r.name === roleName);
-                        return (
-                          <Badge
-                            key={roleName}
-                            variant={hasRole ? 'default' : 'secondary'}
-                            className="cursor-pointer select-none"
-                            onClick={() => toggleRole(roleName, true)}
-                          >
-                            {roleName}
-                          </Badge>
-                        );
-                      })}
-                    </div>
+                    <RoleBadges roles={ROLE_NAMES} onToggle={(r) => toggleRole(r, true)} isEditable/>
                   </div>
                   <div className="flex justify-end gap-2">
                     <Button variant="outline" onClick={() => setEditUser(null)}>Cancel</Button>
