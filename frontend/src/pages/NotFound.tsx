@@ -27,18 +27,24 @@ const NotFound = () => {
                 <h1 className="text-4xl font-bold mb-4">Error {code}</h1>
                 <p className="text-lg text-muted-foreground mb-6">{message}</p>
                 {catUrl && (
-                    <img
-                        src={catUrl}
-                        alt={`Random cat image for error ${code}`}
-                        className="mx-auto rounded-lg shadow-md max-w-md w-full h-auto"
-                        loading="lazy"
-                        onLoad={() => setImgLoaded(true)}
-                        onError={() => setImgLoaded(false)}
-                    />
-                )}
-                {imgLoaded && (
-                    <div className="text-lg text-muted-foreground mb-6">
-                        While you're here, enjoy this picture of a random cat...
+                    <div className="flex flex-col items-center">
+                        <img
+                            src={catUrl}
+                            alt={`Random cat image for error ${code}`}
+                            className={`mx-auto rounded-lg shadow-md max-w-md max-h-100 w-full h-auto object-contain transition-opacity duration-2000 ${
+                                imgLoaded ? "opacity-100" : "opacity-0"
+                            }`}
+                            loading="lazy"
+                            onLoad={() => setImgLoaded(true)}
+                            onError={() => setImgLoaded(false)}
+                        />
+                        <div
+                            className={`text-lg text-muted-foreground mt-4 transition-opacity duration-2000 ${
+                                imgLoaded ? "opacity-100" : "opacity-0"
+                            }`}
+                        >
+                            While you're here, enjoy this picture of a random cat...
+                        </div>
                     </div>
                 )}
                 <div className="mt-8">
