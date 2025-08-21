@@ -207,22 +207,21 @@ const UsersManager = () => {
                         <User className="h-6 w-6 text-muted-foreground"/>
                       </div>
                       <div className="space-y-1">
-                        <div className="flex items-center gap-3">
+                        <div className="flex items-center gap-1">
                           <h3 className="text-lg font-semibold text-foreground">{user.username}</h3>
-                          <div className="flex gap-1">
-                            {(user.roles || []).map(role => (
-                              <Badge
-                                key={role.id}
-                                variant={role.name === 'ADMIN' ? 'default' : 'secondary'}
-                                className="text-xs"
-                              >
-                                {role.name === 'ADMIN' && <Shield className="h-3 w-3 mr-1"/>}
-                                {role.name}
-                              </Badge>
-                            ))}
-                          </div>
+                          {(user.roles || []).map(role => (
+                            <Badge
+                              key={role.id}
+                              variant={role.name === 'ADMIN' ? 'default' : 'secondary'}
+                              className="text-xs"
+                            >
+                              {role.name === 'ADMIN' && <Shield className="h-3 w-3 mr-1" />}
+                              {role.name}
+                            </Badge>
+                          ))}
                         </div>
                       </div>
+
                     </div>
                     <div className="flex items-center gap-2">
                       <Button variant="outline" size="sm" onClick={() => {
