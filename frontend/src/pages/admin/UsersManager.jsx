@@ -30,19 +30,21 @@ const ROLE_IDS = {USER: 1, ADMIN: 2};
 const ROLE_NAMES = ['USER', 'ADMIN'];
 
 // Reusable component: Roles Badge
-const RoleBadges = ({roles, onToggle, isEditable = false}) => {
+const RoleBadges = ({ roles, onToggle, isEditable = false }) => {
   return (
     <div className="flex flex-wrap gap-2">
-      {roles.map(roleName => {
-        const hasRole = roles.some(r => r.name === roleName || r === roleName);
+      {roles.map(role => {
+        // role can be string or object with .name
+        const roleName = typeof role === 'string' ? role : role.name;
+        const hasRole = true; // we assume role exists on user
         return (
           <Badge
             key={roleName}
-            variant={hasRole ? 'default' : 'secondary'}
+            variant={roleName === 'ADMIN' ? 'default' : 'secondary'}
             className={isEditable ? "cursor-pointer select-none" : "text-xs"}
             onClick={isEditable ? () => onToggle(roleName) : undefined}
           >
-            {roleName === 'ADMIN' && !isEditable && <Shield className="h-3 w-3 mr-1"/>}
+            {roleName === 'ADMIN' && !isEditable && <Shield className="h-3 w-3 mr-1" />}
             {roleName}
           </Badge>
         );
@@ -50,6 +52,7 @@ const RoleBadges = ({roles, onToggle, isEditable = false}) => {
     </div>
   );
 };
+
 
 // Reusable component: User Card
 const UserCard = ({user, onEdit, onDelete, onViewDetails}) => {
@@ -65,7 +68,7 @@ const UserCard = ({user, onEdit, onDelete, onViewDetails}) => {
             <div className="space-y-1">
               <div className="flex items-center gap-1">
                 <h3 className="text-lg font-semibold text-foreground">{user.username}</h3>
-                <RoleBadges roles={user.roles.map(r => r.name)}/>
+                <RoleBadges roles={user.roles} />
               </div>
             </div>
           </div>
@@ -219,7 +222,7 @@ const UsersManager = () => {
               <p className="text-muted-foreground">Manage all user accounts</p>
               {pagination && (
                 <Badge variant="secondary">
-                  {pagination.totalElements ?? 0} directors
+                  {pagination.totalElements ?? 0} users
                 </Badge>
               )}
             </div>
