@@ -25,22 +25,33 @@ import SearchBar from "../../components/Movies/SearchBar.jsx";
 import UserForm from "../../components/Forms/UserForm.jsx";
 import Pagination from '../../components/Layout/Pagination';
 
-// Might need to change this for future changes
-const ROLE_IDS = {USER: 1, ADMIN: 2};
-const ROLE_NAMES = ['USER', 'ADMIN'];
+// const ROLE_IDS = {USER: 1, ADMIN: 2};
+// const ROLE_NAMES = ['USER', 'ADMIN'];
+
+// Hash a string into a deterministic HSL color
+const stringToHSL = (str) => {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+    hash = hash & hash;
+  }
+  const hue = Math.abs(hash) % 360;
+  return `hsl(${hue}, 70%, 50%)`;
+};
+
 
 // Reusable component: Roles Badge
 const RoleBadges = ({ roles, onToggle, isEditable = false }) => {
   return (
     <div className="flex flex-wrap gap-2">
       {roles.map(role => {
-        // role can be string or object with .name
         const roleName = typeof role === 'string' ? role : role.name;
-        const hasRole = true; // we assume role exists on user
+        const hasRole = true;
+        const color = stringToHSL(roleName);
         return (
           <Badge
             key={roleName}
-            variant={roleName === 'ADMIN' ? 'default' : 'secondary'}
+            style={{ backgroundColor: color, color: '#fff' }}
             className={isEditable ? "cursor-pointer select-none" : "text-xs"}
             onClick={isEditable ? () => onToggle(roleName) : undefined}
           >
@@ -52,6 +63,7 @@ const RoleBadges = ({ roles, onToggle, isEditable = false }) => {
     </div>
   );
 };
+
 
 
 // Reusable component: User Card
