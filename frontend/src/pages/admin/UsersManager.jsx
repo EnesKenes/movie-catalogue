@@ -315,7 +315,8 @@ const UsersManager = () => {
                     <span className="text-sm text-muted-foreground">Roles</span>
                     <div className="flex gap-1 flex-wrap mt-1">
                       {(detailsUser.roles || []).map((role) => (
-                        <Badge key={role.id} variant={role.name === 'ADMIN' ? 'default' : 'secondary'} className="text-xs">
+                        <Badge key={role.id} variant={role.name === 'ADMIN' ? 'default' : 'secondary'}
+                               className="text-xs">
                           {role.name}
                         </Badge>
                       ))}

@@ -1,6 +1,6 @@
 import Header from "../Layout/Header";
 import {Loader2} from "lucide-react";
-import { Badge } from "./badge";
+import {Badge} from "./badge";
 
 const EntityManagerLayout = ({
                                title,
@@ -11,7 +11,7 @@ const EntityManagerLayout = ({
                                headerActions,
                              }) => (
   <div className="min-h-screen bg-background">
-    <Header />
+    <Header/>
     <main className="container mx-auto px-4 py-8">
       <div className="space-y-6">
         {/* Header */}
@@ -24,7 +24,7 @@ const EntityManagerLayout = ({
                 <Badge variant="secondary">{entityCount}</Badge>
                 {loading && (
                   <span className="inline-flex items-center text-sm text-muted-foreground">
-                    <Loader2 className="mr-1 h-4 w-4 animate-spin" /> Updating…
+                    <Loader2 className="mr-1 h-4 w-4 animate-spin"/> Updating…
                   </span>
                 )}
               </div>

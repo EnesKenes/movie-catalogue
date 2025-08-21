@@ -2,7 +2,7 @@ export const useEntityCrudHandlers = (toast, refetch) => {
   const handleApiCall = async (fn, successMsg, errorMsg) => {
     try {
       await fn();
-      toast({ title: "Success", description: successMsg });
+      toast({title: "Success", description: successMsg});
       refetch?.();
     } catch (error) {
       toast({
@@ -13,5 +13,5 @@ export const useEntityCrudHandlers = (toast, refetch) => {
     }
   };
 
-  return { handleApiCall };
+  return {handleApiCall};
 };

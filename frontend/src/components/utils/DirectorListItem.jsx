@@ -1,12 +1,6 @@
-import { Card, CardContent } from '../ui/card';
-import { Button } from '../ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger
-} from '../ui/dialog';
+import {Card, CardContent} from '../ui/card';
+import {Button} from '../ui/button';
+import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '../ui/dialog';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,7 +12,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger
 } from '../ui/alert-dialog';
-import { Edit, Trash2, User } from "lucide-react";
+import {Edit, Trash2, User} from "lucide-react";
 import DirectorForm from "../Forms/DirectorForm";
 
 const DirectorListItem = ({
@@ -35,7 +29,7 @@ const DirectorListItem = ({
           {/* Director Info */}
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-gradient-secondary rounded-full flex items-center justify-center">
-              <User className="h-5 w-5 text-muted-foreground" />
+              <User className="h-5 w-5 text-muted-foreground"/>
             </div>
             <div className="space-y-1">
               <h3 className="text-lg font-medium text-foreground">
@@ -51,13 +45,13 @@ const DirectorListItem = ({
               open={editingDirector?.id === director.id}
               onOpenChange={(open) =>
                 open
-                  ? setEditingDirector({ ...director })
+                  ? setEditingDirector({...director})
                   : setEditingDirector(null)
               }
             >
               <DialogTrigger asChild>
                 <Button variant="outline" size="sm">
-                  <Edit className="h-4 w-4 mr-1" />
+                  <Edit className="h-4 w-4 mr-1"/>
                   Edit
                 </Button>
               </DialogTrigger>
@@ -90,7 +84,7 @@ const DirectorListItem = ({
                   size="sm"
                   className="text-destructive hover:text-destructive"
                 >
-                  <Trash2 className="h-4 w-4 mr-1" />
+                  <Trash2 className="h-4 w-4 mr-1"/>
                   Delete
                 </Button>
               </AlertDialogTrigger>

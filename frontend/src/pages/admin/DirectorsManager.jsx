@@ -1,18 +1,12 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Button } from '../../components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger
-} from '../../components/ui/dialog';
-import { useToast } from '../../hooks/use-toast';
-import { usePagedData } from '../../hooks/usePagedData';
-import { useEntityManagement } from '../../hooks/useEntityManagement';
+import React, {useCallback, useEffect, useState} from 'react';
+import {Button} from '../../components/ui/button';
+import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger} from '../../components/ui/dialog';
+import {useToast} from '../../hooks/use-toast';
+import {usePagedData} from '../../hooks/usePagedData';
+import {useEntityManagement} from '../../hooks/useEntityManagement';
 import apiService from '../../services/api';
-import { Clapperboard, Plus } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import {Clapperboard, Plus} from 'lucide-react';
+import {useSearchParams} from 'react-router-dom';
 import SearchBar from '../../components/Movies/SearchBar.jsx';
 import DirectorForm from '../../components/Forms/DirectorForm.jsx';
 import Pagination from '../../components/Layout/Pagination';
@@ -22,7 +16,7 @@ import {useEntityCrudHandlers} from "../../components/utils/useEntityCrudHandler
 import DirectorListItem from "../../components/utils/DirectorListItem";
 
 const DirectorsManager = () => {
-  const { toast } = useToast();
+  const {toast} = useToast();
   const {
     isCreateOpen,
     setIsCreateOpen,
@@ -41,15 +35,15 @@ const DirectorsManager = () => {
     [searchQuery]
   );
 
-  const { data: directors, loading, refetch, ...pagination } = usePagedData(
+  const {data: directors, loading, refetch, ...pagination} = usePagedData(
     fetchDirectorsPaged,
     [],
     10
   );
 
-  const [newDirector, setNewDirector] = useState({ name: "" });
+  const [newDirector, setNewDirector] = useState({name: ""});
   const [searchParams] = useSearchParams();
-  const { handleApiCall } = useEntityCrudHandlers(toast, refetch);
+  const {handleApiCall} = useEntityCrudHandlers(toast, refetch);
 
   useEffect(() => {
     if (searchParams.get("create")) setIsCreateOpen(true);
@@ -67,7 +61,7 @@ const DirectorsManager = () => {
         if (!newDirector.name.trim()) return;
         await apiService.createDirector(newDirector);
         setIsCreateOpen(false);
-        setNewDirector({ name: "" });
+        setNewDirector({name: ""});
       },
       "Director created successfully",
       "Failed to create director"
@@ -104,7 +98,7 @@ const DirectorsManager = () => {
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
           <DialogTrigger asChild>
             <Button>
-              <Plus className="h-4 w-4 mr-2" /> Add Director
+              <Plus className="h-4 w-4 mr-2"/> Add Director
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md">
@@ -114,7 +108,7 @@ const DirectorsManager = () => {
             <DirectorForm
               director={newDirector}
               onChange={(e) =>
-                setNewDirector({ ...newDirector, name: e.target.value })
+                setNewDirector({...newDirector, name: e.target.value})
               }
               onSubmit={handleCreateDirector}
               onCancel={() => setIsCreateOpen(false)}
@@ -138,22 +132,22 @@ const DirectorsManager = () => {
       {/* Search Bar */}
       <SearchBar
         onSearch={(newFilters) => {
-          setFilters({ ...newFilters, searchType: "name" });
+          setFilters({...newFilters, searchType: "name"});
           setSearchQuery((newFilters?.searchTerm || "").trim());
         }}
         onClear={() => {
-          setFilters({ searchTerm: "", searchType: "name" });
+          setFilters({searchTerm: "", searchType: "name"});
           setSearchQuery("");
         }}
-        initialFilters={{ ...filters, searchType: "name" }}
+        initialFilters={{...filters, searchType: "name"}}
       />
 
       {/* Directors List */}
       <div className="space-y-1 min-h-[200px]">
         {loading && directors.length === 0 && (
           <div className="space-y-2">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-24 bg-muted rounded animate-pulse" />
+            {Array.from({length: 6}).map((_, i) => (
+              <div key={i} className="h-24 bg-muted rounded animate-pulse"/>
             ))}
           </div>
         )}
@@ -170,7 +164,7 @@ const DirectorsManager = () => {
             action={
               !searchQuery && (
                 <Button onClick={() => setIsCreateOpen(true)}>
-                  <Plus className="h-4 w-4 mr-2" /> Add Director
+                  <Plus className="h-4 w-4 mr-2"/> Add Director
                 </Button>
               )
             }
