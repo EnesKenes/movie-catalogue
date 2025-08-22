@@ -60,34 +60,30 @@ public class SecurityConfig {
                                                 "/webjars/**",
                                                 "/v2/api-docs",
                                                 "/images/**",
-                                                "/api/health")
-                                        .permitAll()
+                                                "/api/health").permitAll()
 
                                         // authentication
-                                        .requestMatchers("/auth/login")
-                                        .permitAll()
+                                        .requestMatchers("/auth/login").permitAll()
 
                                         // registration (open only if you allow self-signup)
-                                        .requestMatchers(HttpMethod.POST, "/api/users")
-                                        .permitAll()
+                                        .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
+
+                                        // rating endpoints
+                                        .requestMatchers(HttpMethod.POST, "/api/ratings").hasRole("USER") // add/update rating
+                                        .requestMatchers(HttpMethod.GET, "/api/ratings/movie/*/user/*").hasAnyRole("USER", "ADMIN") // user's rating
+                                        .requestMatchers(HttpMethod.GET, "/api/ratings/movie/*/average").hasAnyRole("USER", "ADMIN") // global rating
 
                                         // USER & ADMIN access (viewing movies, lists)
-                                        .requestMatchers(HttpMethod.GET, "/api/movies/**")
-                                        .hasAnyRole("USER", "ADMIN")
-                                        .requestMatchers("/api/lists/**")
-                                        .hasAnyRole("USER", "ADMIN")
+                                        .requestMatchers(HttpMethod.GET, "/api/movies/**").hasAnyRole("USER", "ADMIN")
+                                        .requestMatchers("/api/lists/**").hasAnyRole("USER", "ADMIN")
 
                                         // ADMIN-only access (managing users, movies, directors)
-                                        .requestMatchers("/api/users/**")
-                                        .hasRole("ADMIN")
-                                        .requestMatchers("/api/movies/**")
-                                        .hasRole("ADMIN")
-                                        .requestMatchers("/api/directors/**")
-                                        .hasRole("ADMIN")
+                                        .requestMatchers("/api/users/**").hasRole("ADMIN")
+                                        .requestMatchers("/api/movies/**").hasRole("ADMIN")
+                                        .requestMatchers("/api/directors/**").hasRole("ADMIN")
 
                                         // everything else requires authentication
-                                        .anyRequest()
-                                        .authenticated())
+                                        .anyRequest().authenticated())
                 .sessionManagement(
                         session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class)

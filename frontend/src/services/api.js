@@ -227,6 +227,25 @@ class ApiService {
     return this.request('/api/health');
   }
 
+  // Ratings
+  async rateMovie(ratingDTO) {
+    // Adds or updates a rating
+    return this.request('/api/ratings', {
+      method: 'POST',
+      body: ratingDTO, // Axios will JSON.stringify automatically
+    });
+  }
+
+  async getAverageRating(movieId) {
+    // Returns average rating for a movie
+    return this.request(`/api/ratings/movie/${movieId}/average`);
+  }
+
+  async getUserRating(userId, movieId) {
+    // Returns the rating a specific user gave a specific movie
+    return this.request(`/api/ratings/movie/${movieId}/user/${userId}`);
+  }
+
 }
 
 export const apiService = new ApiService();
