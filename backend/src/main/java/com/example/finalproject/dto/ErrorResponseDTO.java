@@ -13,5 +13,4 @@ public class ErrorResponseDTO {
 
     @Schema(description = "Error code, different from Http response code", example = "2")
     private long errorCode;
-
 }

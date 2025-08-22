@@ -1,8 +1,7 @@
 package com.example.finalproject.dto;
 
-import lombok.Data;
-
 import java.util.List;
+import lombok.Data;
 
 @Data
 public class PageResponse<T> {
@@ -12,5 +11,4 @@ public class PageResponse<T> {
     private int size;
     private long totalElements;
     private int totalPages;
-
 }

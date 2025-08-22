@@ -14,17 +14,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 public abstract class MovieMapper {
 
     // Not sure how to properly autowire in abstract class
-    @Autowired
-    protected DirectorRepository directorRepository;
+    @Autowired protected DirectorRepository directorRepository;
 
-    @Autowired
-    protected String dynamicBaseUrl;
+    @Autowired protected String dynamicBaseUrl;
 
-//    @Value("${app.base-url}")
-//    private String baseUrl;
+    //    @Value("${app.base-url}")
+    //    private String baseUrl;
 
     @Mapping(target = "directorDTO", source = "director", qualifiedByName = "directorToDirectorDTO")
-    @Mapping(target = "imagePath", source = "imagePath", qualifiedByName = "prependBaseUrlToImagePath")
+    @Mapping(
+            target = "imagePath",
+            source = "imagePath",
+            qualifiedByName = "prependBaseUrlToImagePath")
     public abstract MovieDTO toMovieDTO(Movie movie);
 
     @Mapping(target = "director", source = "directorDTO", qualifiedByName = "directorDTOToDirector")
@@ -33,17 +34,16 @@ public abstract class MovieMapper {
     @Named("directorToDirectorDTO")
     DirectorDTO directorToDirectorDTO(Director director) {
         if (director == null) return null;
-        return DirectorDTO.builder()
-                .id(director.getId())
-                .name(director.getName())
-                .build();
+        return DirectorDTO.builder().id(director.getId()).name(director.getName()).build();
     }
 
     @Named("directorDTOToDirector")
     Director directorDTOToDirector(DirectorDTO dto) {
         if (dto == null || dto.getId() == null) return null;
-        return directorRepository.findById(dto.getId())
-                .orElseThrow(() -> new RuntimeException("Director not found with id " + dto.getId()));
+        return directorRepository
+                .findById(dto.getId())
+                .orElseThrow(
+                        () -> new RuntimeException("Director not found with id " + dto.getId()));
     }
 
     @Named("prependBaseUrlToImagePath")

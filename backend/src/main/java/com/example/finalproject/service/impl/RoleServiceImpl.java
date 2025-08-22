@@ -1,16 +1,14 @@
 package com.example.finalproject.service.impl;
 
-
 import com.example.finalproject.entity.Role;
 import com.example.finalproject.entity.SystemRole;
 import com.example.finalproject.repository.RoleRepository;
 import com.example.finalproject.service.RoleService;
+import java.util.Arrays;
+import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
-
-import java.util.Arrays;
-import java.util.List;
 
 @Service
 public class RoleServiceImpl implements RoleService {
@@ -31,13 +29,15 @@ public class RoleServiceImpl implements RoleService {
             return;
         }
 
-        roleNames.forEach(roleName -> {
-            roleRepository.findByName(roleName).orElseGet(() -> {
-                Role role = Role.builder().name(roleName).build();
-                return roleRepository.save(role);
-            });
-        });
-
+        roleNames.forEach(
+                roleName -> {
+                    roleRepository
+                            .findByName(roleName)
+                            .orElseGet(
+                                    () -> {
+                                        Role role = Role.builder().name(roleName).build();
+                                        return roleRepository.save(role);
+                                    });
+                });
     }
-
 }

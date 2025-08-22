@@ -1,11 +1,10 @@
 package com.example.finalproject.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
-import lombok.experimental.SuperBuilder;
-
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 @Data
 @SuperBuilder
@@ -19,13 +18,9 @@ public abstract class BaseEntity implements Serializable {
     @EqualsAndHashCode.Include
     protected Long id;
 
-    @Column
-    @ToString.Exclude
-    private LocalDateTime createTime;
+    @Column @ToString.Exclude private LocalDateTime createTime;
 
-    @Column
-    @ToString.Exclude
-    private LocalDateTime updateTime;
+    @Column @ToString.Exclude private LocalDateTime updateTime;
 
     @PrePersist
     public void prePersist() {

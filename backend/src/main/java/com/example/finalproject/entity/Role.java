@@ -1,9 +1,8 @@
 package com.example.finalproject.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
-
 import java.util.Set;
+import lombok.*;
 
 @Data
 @Builder
@@ -18,13 +17,10 @@ public class Role {
     @EqualsAndHashCode.Include
     protected Long id;
 
-    @Column
-    @EqualsAndHashCode.Include
-    private String name;
+    @Column @EqualsAndHashCode.Include private String name;
 
     @ManyToMany(mappedBy = "roles")
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     private Set<User> users;
-
 }

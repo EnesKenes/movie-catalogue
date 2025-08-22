@@ -32,15 +32,22 @@ public class MovieController {
 
     @Operation(
             summary = "Create a new movie",
-            description = "Adds a new movie to the database, optionally with an image upload. Only accessible to Admin."
-    )
+            description =
+                    "Adds a new movie to the database, optionally with an image upload. Only"
+                            + " accessible to Admin.")
     @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Movie successfully created",
-                    content = @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = MovieDTO.class))),
-            @ApiResponse(responseCode = "400", description = "Invalid input data or invalid image format"),
-            @ApiResponse(responseCode = "409", description = "Movie already exists"),
-            @ApiResponse(responseCode = "500", description = "Internal server error")
+        @ApiResponse(
+                responseCode = "201",
+                description = "Movie successfully created",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = MovieDTO.class))),
+        @ApiResponse(
+                responseCode = "400",
+                description = "Invalid input data or invalid image format"),
+        @ApiResponse(responseCode = "409", description = "Movie already exists"),
+        @ApiResponse(responseCode = "500", description = "Internal server error")
     })
     @PostMapping(consumes = {"multipart/form-data"})
     public ResponseEntity<MovieDTO> createMovie(
@@ -51,13 +58,21 @@ public class MovieController {
         return new ResponseEntity<>(createdMovie, HttpStatus.CREATED);
     }
 
-    @Operation(summary = "Retrieve paged movies", description = "Returns a paginated list of movies.")
+    @Operation(
+            summary = "Retrieve paged movies",
+            description = "Returns a paginated list of movies.")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Page of movies successfully retrieved",
-                    content = @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = Page.class))),
-            @ApiResponse(responseCode = "500", description = "Internal server error",
-                    content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class)))
+        @ApiResponse(
+                responseCode = "200",
+                description = "Page of movies successfully retrieved",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = Page.class))),
+        @ApiResponse(
+                responseCode = "500",
+                description = "Internal server error",
+                content = @Content(schema = @Schema(implementation = ErrorResponseDTO.class)))
     })
     @GetMapping("/paged")
     public ResponseEntity<Page<MovieDTO>> findAllPaged(
@@ -70,11 +85,15 @@ public class MovieController {
 
     @Operation(summary = "Retrieve movie by ID", description = "Returns a movie with the given ID.")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Movie found",
-                    content = @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = MovieDTO.class))),
-            @ApiResponse(responseCode = "404", description = "Movie not found"),
-            @ApiResponse(responseCode = "500", description = "Internal server error")
+        @ApiResponse(
+                responseCode = "200",
+                description = "Movie found",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = MovieDTO.class))),
+        @ApiResponse(responseCode = "404", description = "Movie not found"),
+        @ApiResponse(responseCode = "500", description = "Internal server error")
     })
     @GetMapping("/{id}")
     public ResponseEntity<MovieDTO> findById(@PathVariable long id) {
@@ -85,13 +104,18 @@ public class MovieController {
         return ResponseEntity.notFound().build();
     }
 
-    @Operation(summary = "Search movies by title (paginated)",
+    @Operation(
+            summary = "Search movies by title (paginated)",
             description = "Finds movies with titles containing the given string, paginated.")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Matching movies found",
-                    content = @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = Page.class))),
-            @ApiResponse(responseCode = "500", description = "Internal server error")
+        @ApiResponse(
+                responseCode = "200",
+                description = "Matching movies found",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = Page.class))),
+        @ApiResponse(responseCode = "500", description = "Internal server error")
     })
     @GetMapping("/by-title")
     public ResponseEntity<Page<MovieDTO>> findByTitlePaged(
@@ -103,7 +127,8 @@ public class MovieController {
         return ResponseEntity.ok(movies);
     }
 
-    @Operation(summary = "Search movies by director name (paginated)",
+    @Operation(
+            summary = "Search movies by director name (paginated)",
             description = "Finds movies by director name, paginated.")
     @GetMapping("/by-director")
     public ResponseEntity<Page<MovieDTO>> findByDirectorNamePaged(
@@ -115,7 +140,8 @@ public class MovieController {
         return ResponseEntity.ok(movies);
     }
 
-    @Operation(summary = "Search movies by genre (paginated)",
+    @Operation(
+            summary = "Search movies by genre (paginated)",
             description = "Finds movies by genre, paginated.")
     @GetMapping("/by-genre")
     public ResponseEntity<Page<MovieDTO>> findByGenrePaged(
@@ -127,7 +153,8 @@ public class MovieController {
         return ResponseEntity.ok(movies);
     }
 
-    @Operation(summary = "Search movies by release year (paginated)",
+    @Operation(
+            summary = "Search movies by release year (paginated)",
             description = "Finds movies by release year, paginated.")
     @GetMapping("/by-year")
     public ResponseEntity<Page<MovieDTO>> findByYearPaged(
@@ -139,17 +166,24 @@ public class MovieController {
         return ResponseEntity.ok(movies);
     }
 
-    @Operation(summary = "Update a movie",
+    @Operation(
+            summary = "Update a movie",
             description = "Updates the movie with the given ID. Only accessible to Admin.")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Movie successfully updated",
-                    content = @Content(mediaType = "application/json",
-                            schema = @Schema(implementation = MovieDTO.class))),
-            @ApiResponse(responseCode = "404", description = "Movie or Director not found"),
-            @ApiResponse(responseCode = "400", description = "Invalid input data"),
-            @ApiResponse(responseCode = "500", description = "Internal server error")
+        @ApiResponse(
+                responseCode = "200",
+                description = "Movie successfully updated",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = MovieDTO.class))),
+        @ApiResponse(responseCode = "404", description = "Movie or Director not found"),
+        @ApiResponse(responseCode = "400", description = "Invalid input data"),
+        @ApiResponse(responseCode = "500", description = "Internal server error")
     })
-    @PutMapping(value = "/{id}", consumes = {"multipart/form-data"})
+    @PutMapping(
+            value = "/{id}",
+            consumes = {"multipart/form-data"})
     public ResponseEntity<MovieDTO> updateMovieById(
             @PathVariable long id,
             @RequestPart("movie") MovieDTO movieDTO,
@@ -162,12 +196,13 @@ public class MovieController {
         return ResponseEntity.notFound().build();
     }
 
-    @Operation(summary = "Delete movie by ID",
+    @Operation(
+            summary = "Delete movie by ID",
             description = "Deletes the movie with the specified ID. Only accessible to Admin.")
     @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Movie successfully deleted"),
-            @ApiResponse(responseCode = "404", description = "Movie not found"),
-            @ApiResponse(responseCode = "500", description = "Internal server error")
+        @ApiResponse(responseCode = "204", description = "Movie successfully deleted"),
+        @ApiResponse(responseCode = "404", description = "Movie not found"),
+        @ApiResponse(responseCode = "500", description = "Internal server error")
     })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMovieById(@PathVariable long id) {
@@ -175,12 +210,13 @@ public class MovieController {
         return ResponseEntity.noContent().build();
     }
 
-    @Operation(summary = "Delete movie by title",
+    @Operation(
+            summary = "Delete movie by title",
             description = "Deletes the movie with the specified title. Only accessible to Admin.")
     @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Movie successfully deleted"),
-            @ApiResponse(responseCode = "404", description = "Movie not found"),
-            @ApiResponse(responseCode = "500", description = "Internal server error")
+        @ApiResponse(responseCode = "204", description = "Movie successfully deleted"),
+        @ApiResponse(responseCode = "404", description = "Movie not found"),
+        @ApiResponse(responseCode = "500", description = "Internal server error")
     })
     @DeleteMapping("/title/{title}")
     public ResponseEntity<Void> deleteMovieByTitle(@PathVariable String title) {

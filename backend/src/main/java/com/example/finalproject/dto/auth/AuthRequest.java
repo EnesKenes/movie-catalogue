@@ -12,5 +12,4 @@ public class AuthRequest {
 
     @Schema(description = "Password of the user", example = "password123")
     private String password;
-
 }

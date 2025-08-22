@@ -26,13 +26,15 @@ public class SecurityConfig {
     private final CustomUserDetailService customUserDetailService;
 
     @Autowired
-    public SecurityConfig(JwtRequestFilter jwtRequestFilter, CustomUserDetailService customUserDetailService) {
+    public SecurityConfig(
+            JwtRequestFilter jwtRequestFilter, CustomUserDetailService customUserDetailService) {
         this.jwtRequestFilter = jwtRequestFilter;
         this.customUserDetailService = customUserDetailService;
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
+    public AuthenticationManager authenticationManager(
+            AuthenticationConfiguration authenticationConfiguration) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
     }
 
@@ -43,44 +45,52 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http
-                .csrf(AbstractHttpConfigurer::disable)
+        return http.csrf(AbstractHttpConfigurer::disable)
                 .cors(AbstractHttpConfigurer::disable)
                 .userDetailsService(customUserDetailService)
-                .authorizeHttpRequests(auth -> auth
-                        // swagger & public paths
-                        .requestMatchers(
-                                "/swagger-ui/**",
-                                "/v3/api-docs/**",
-                                "/swagger-ui.html",
-                                "/swagger-resources/**",
-                                "/webjars/**",
-                                "/v2/api-docs",
-                                "/images/**",
-                                "/api/health"
-                        ).permitAll()
+                .authorizeHttpRequests(
+                        auth ->
+                                auth
+                                        // swagger & public paths
+                                        .requestMatchers(
+                                                "/swagger-ui/**",
+                                                "/v3/api-docs/**",
+                                                "/swagger-ui.html",
+                                                "/swagger-resources/**",
+                                                "/webjars/**",
+                                                "/v2/api-docs",
+                                                "/images/**",
+                                                "/api/health")
+                                        .permitAll()
 
-                        // authentication
-                        .requestMatchers("/auth/login").permitAll()
+                                        // authentication
+                                        .requestMatchers("/auth/login")
+                                        .permitAll()
 
-                        // registration (open only if you allow self-signup)
-                        .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
+                                        // registration (open only if you allow self-signup)
+                                        .requestMatchers(HttpMethod.POST, "/api/users")
+                                        .permitAll()
 
-                        // USER & ADMIN access (viewing movies, lists)
-                        .requestMatchers(HttpMethod.GET, "/api/movies/**").hasAnyRole("USER", "ADMIN")
-                        .requestMatchers("/api/lists/**").hasAnyRole("USER", "ADMIN")
+                                        // USER & ADMIN access (viewing movies, lists)
+                                        .requestMatchers(HttpMethod.GET, "/api/movies/**")
+                                        .hasAnyRole("USER", "ADMIN")
+                                        .requestMatchers("/api/lists/**")
+                                        .hasAnyRole("USER", "ADMIN")
 
-                        // ADMIN-only access (managing users, movies, directors)
-                        .requestMatchers("/api/users/**").hasRole("ADMIN")
-                        .requestMatchers("/api/movies/**").hasRole("ADMIN")
-                        .requestMatchers("/api/directors/**").hasRole("ADMIN")
+                                        // ADMIN-only access (managing users, movies, directors)
+                                        .requestMatchers("/api/users/**")
+                                        .hasRole("ADMIN")
+                                        .requestMatchers("/api/movies/**")
+                                        .hasRole("ADMIN")
+                                        .requestMatchers("/api/directors/**")
+                                        .hasRole("ADMIN")
 
-                        // everything else requires authentication
-                        .anyRequest().authenticated()
-                )
-                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                                        // everything else requires authentication
+                                        .anyRequest()
+                                        .authenticated())
+                .sessionManagement(
+                        session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
-
 }

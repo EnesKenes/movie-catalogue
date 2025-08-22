@@ -2,7 +2,6 @@ package com.example.finalproject.service;
 
 import com.example.finalproject.dto.MovieDTO;
 import com.example.finalproject.entity.ListType;
-
 import java.util.List;
 
 public interface UserMovieListService {

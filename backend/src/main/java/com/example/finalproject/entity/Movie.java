@@ -16,8 +16,7 @@ import lombok.experimental.SuperBuilder;
 @Table(name = "movies")
 public class Movie extends BaseEntity {
 
-    @EqualsAndHashCode.Include
-    private Long id;  // inherited
+    @EqualsAndHashCode.Include private Long id; // inherited
 
     @Column(nullable = false)
     private String title;
@@ -33,5 +32,4 @@ public class Movie extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "director_id")
     private Director director;
-
 }

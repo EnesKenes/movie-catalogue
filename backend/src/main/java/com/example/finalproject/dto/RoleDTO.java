@@ -15,5 +15,4 @@ public class RoleDTO {
 
     @Schema(description = "Name of the role", example = "USER")
     private String name;
-
 }

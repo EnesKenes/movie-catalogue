@@ -13,7 +13,8 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "user_movie_list",
+@Table(
+        name = "user_movie_list",
         uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "movie_id", "list_type"}))
 public class UserMovieList extends BaseEntity {
 
@@ -30,4 +31,3 @@ public class UserMovieList extends BaseEntity {
     @Column(name = "list_type", nullable = false, length = 20)
     private ListType listType;
 }
-

@@ -17,5 +17,4 @@ public class DirectorDTO {
 
     @Schema(description = "Name of the director", example = "Christopher Nolan")
     private String name;
-
 }

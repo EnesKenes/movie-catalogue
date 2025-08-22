@@ -27,10 +27,14 @@ public class MovieDTO {
     @Schema(description = "Description of the movie")
     private String description;
 
-    @Schema(description = "Path of the movie cover image", example = "http://localhost:8080/images/image.png")
+    @Schema(
+            description = "Path of the movie cover image",
+            example = "http://localhost:8080/images/image.png")
     private String imagePath;
 
-    @Schema(description = "DTO object of the director of the movie, linked internally to actual director object")
+    @Schema(
+            description =
+                    "DTO object of the director of the movie, linked internally to actual director"
+                            + " object")
     private DirectorDTO directorDTO;
-
 }

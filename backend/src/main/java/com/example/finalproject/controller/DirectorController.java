@@ -31,41 +31,27 @@ public class DirectorController {
 
     @Operation(
             summary = "Create a new director",
-            description = "Adds a new director to the database. Only accessible to Admin."
-    )
+            description = "Adds a new director to the database. Only accessible to Admin.")
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "201",
-                    description = "Director successfully created",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema(implementation = DirectorDTO.class)
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Invalid input data",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "409",
-                    description = "Director already exists",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Internal server error",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            )
+        @ApiResponse(
+                responseCode = "201",
+                description = "Director successfully created",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = DirectorDTO.class))),
+        @ApiResponse(
+                responseCode = "400",
+                description = "Invalid input data",
+                content = @Content(mediaType = "application/json", schema = @Schema())),
+        @ApiResponse(
+                responseCode = "409",
+                description = "Director already exists",
+                content = @Content(mediaType = "application/json", schema = @Schema())),
+        @ApiResponse(
+                responseCode = "500",
+                description = "Internal server error",
+                content = @Content(mediaType = "application/json", schema = @Schema()))
     })
     @PostMapping
     public ResponseEntity<DirectorDTO> createDirector(@RequestBody DirectorDTO directorDTO) {
@@ -75,32 +61,27 @@ public class DirectorController {
 
     @Operation(
             summary = "Retrieve all directors (paginated)",
-            description = "Returns a paginated list of all directors. Accessible to Admin."
-    )
+            description = "Returns a paginated list of all directors. Accessible to Admin.")
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Page of directors successfully retrieved",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema(implementation = Page.class)
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Internal server error",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            )
+        @ApiResponse(
+                responseCode = "200",
+                description = "Page of directors successfully retrieved",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = Page.class))),
+        @ApiResponse(
+                responseCode = "500",
+                description = "Internal server error",
+                content = @Content(mediaType = "application/json", schema = @Schema()))
     })
     @GetMapping("/paged")
     public ResponseEntity<Page<DirectorDTO>> findAll(
             @Parameter(description = "Page number (0..N)", example = "0")
-            @RequestParam(defaultValue = "0") int page,
-            @Parameter(description = "Page size", example = "10")
-            @RequestParam(defaultValue = "10") int size) {
+                    @RequestParam(defaultValue = "0")
+                    int page,
+            @Parameter(description = "Page size", example = "10") @RequestParam(defaultValue = "10")
+                    int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<DirectorDTO> directors = directorService.findAll(pageable);
         return ResponseEntity.ok(directors);
@@ -108,33 +89,23 @@ public class DirectorController {
 
     @Operation(
             summary = "Retrieve director by ID",
-            description = "Returns a director with the given ID."
-    )
+            description = "Returns a director with the given ID.")
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Director found",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema(implementation = DirectorDTO.class)
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "404",
-                    description = "Director not found",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Internal server error",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            )
+        @ApiResponse(
+                responseCode = "200",
+                description = "Director found",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = DirectorDTO.class))),
+        @ApiResponse(
+                responseCode = "404",
+                description = "Director not found",
+                content = @Content(mediaType = "application/json", schema = @Schema())),
+        @ApiResponse(
+                responseCode = "500",
+                description = "Internal server error",
+                content = @Content(mediaType = "application/json", schema = @Schema()))
     })
     @GetMapping("/{id}")
     public ResponseEntity<DirectorDTO> findById(@PathVariable long id) {
@@ -147,34 +118,31 @@ public class DirectorController {
 
     @Operation(
             summary = "Search directors by name (paginated)",
-            description = "Finds directors whose names contain the given string (case-insensitive), paginated."
-    )
+            description =
+                    "Finds directors whose names contain the given string (case-insensitive),"
+                            + " paginated.")
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Page of matching directors found",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema(implementation = Page.class)
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Internal server error",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            )
+        @ApiResponse(
+                responseCode = "200",
+                description = "Page of matching directors found",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = Page.class))),
+        @ApiResponse(
+                responseCode = "500",
+                description = "Internal server error",
+                content = @Content(mediaType = "application/json", schema = @Schema()))
     })
     @GetMapping("/by-name")
     public ResponseEntity<Page<DirectorDTO>> findByName(
-            @Parameter(description = "Name substring to search", example = "steven")
-            @RequestParam String name,
+            @Parameter(description = "Name substring to search", example = "steven") @RequestParam
+                    String name,
             @Parameter(description = "Page number (0..N)", example = "0")
-            @RequestParam(defaultValue = "0") int page,
-            @Parameter(description = "Page size", example = "10")
-            @RequestParam(defaultValue = "10") int size) {
+                    @RequestParam(defaultValue = "0")
+                    int page,
+            @Parameter(description = "Page size", example = "10") @RequestParam(defaultValue = "10")
+                    int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<DirectorDTO> directors = directorService.findByName(name, pageable);
         return ResponseEntity.ok(directors);
@@ -182,44 +150,31 @@ public class DirectorController {
 
     @Operation(
             summary = "Update a director",
-            description = "Updates the director with the given ID. Only accessible to Admin."
-    )
+            description = "Updates the director with the given ID. Only accessible to Admin.")
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Director successfully updated",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema(implementation = DirectorDTO.class)
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "404",
-                    description = "Director not found",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Invalid input data",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Internal server error",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            )
+        @ApiResponse(
+                responseCode = "200",
+                description = "Director successfully updated",
+                content =
+                        @Content(
+                                mediaType = "application/json",
+                                schema = @Schema(implementation = DirectorDTO.class))),
+        @ApiResponse(
+                responseCode = "404",
+                description = "Director not found",
+                content = @Content(mediaType = "application/json", schema = @Schema())),
+        @ApiResponse(
+                responseCode = "400",
+                description = "Invalid input data",
+                content = @Content(mediaType = "application/json", schema = @Schema())),
+        @ApiResponse(
+                responseCode = "500",
+                description = "Internal server error",
+                content = @Content(mediaType = "application/json", schema = @Schema()))
     })
     @PutMapping("/{id}")
-    public ResponseEntity<DirectorDTO> updateDirector(@PathVariable long id, @RequestBody DirectorDTO directorDTO) {
+    public ResponseEntity<DirectorDTO> updateDirector(
+            @PathVariable long id, @RequestBody DirectorDTO directorDTO) {
         DirectorDTO updatedDirector = directorService.updateDirectorById(id, directorDTO);
         if (updatedDirector != null) {
             return ResponseEntity.ok(updatedDirector);
@@ -229,34 +184,21 @@ public class DirectorController {
 
     @Operation(
             summary = "Delete director by ID",
-            description = "Deletes the director with the specified ID. Only accessible to Admin."
-    )
+            description = "Deletes the director with the specified ID. Only accessible to Admin.")
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "204",
-                    description = "Director successfully deleted"
-            ),
-            @ApiResponse(
-                    responseCode = "404",
-                    description = "Director not found",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Internal server error",
-                    content = @Content(
-                            mediaType = "application/json",
-                            schema = @Schema()
-                    )
-            )
+        @ApiResponse(responseCode = "204", description = "Director successfully deleted"),
+        @ApiResponse(
+                responseCode = "404",
+                description = "Director not found",
+                content = @Content(mediaType = "application/json", schema = @Schema())),
+        @ApiResponse(
+                responseCode = "500",
+                description = "Internal server error",
+                content = @Content(mediaType = "application/json", schema = @Schema()))
     })
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteDirectorById(@PathVariable long id) {
         directorService.deleteDirectorById(id);
         return ResponseEntity.noContent().build();
     }
-
 }

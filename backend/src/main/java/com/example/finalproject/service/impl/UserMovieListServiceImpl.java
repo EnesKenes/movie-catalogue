@@ -11,12 +11,11 @@ import com.example.finalproject.repository.MovieRepository;
 import com.example.finalproject.repository.UserMovieListRepository;
 import com.example.finalproject.repository.UserRepository;
 import com.example.finalproject.service.UserMovieListService;
+import java.util.List;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class UserMovieListServiceImpl implements UserMovieListService {
@@ -27,14 +26,16 @@ public class UserMovieListServiceImpl implements UserMovieListService {
     private final MovieMapper movieMapper;
 
     @Autowired
-    public UserMovieListServiceImpl(UserMovieListRepository listRepository, UserRepository userRepository
-            , MovieRepository movieRepository, MovieMapper movieMapper) {
+    public UserMovieListServiceImpl(
+            UserMovieListRepository listRepository,
+            UserRepository userRepository,
+            MovieRepository movieRepository,
+            MovieMapper movieMapper) {
         this.listRepository = listRepository;
         this.userRepository = userRepository;
         this.movieRepository = movieRepository;
         this.movieMapper = movieMapper;
     }
-
 
     @Override
     public List<MovieDTO> getList(Long userId, ListType listType) {
@@ -47,21 +48,26 @@ public class UserMovieListServiceImpl implements UserMovieListService {
     @Override
     @Transactional
     public void addMovie(Long userId, Long movieId, ListType listType) {
-        if (listRepository.findByUserIdAndMovieIdAndListType(userId, movieId, listType).isPresent()) {
+        if (listRepository
+                .findByUserIdAndMovieIdAndListType(userId, movieId, listType)
+                .isPresent()) {
             return; // movie already in list
         }
 
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("User not found: " + userId));
+        User user =
+                userRepository
+                        .findById(userId)
+                        .orElseThrow(
+                                () -> new ResourceNotFoundException("User not found: " + userId));
 
-        Movie movie = movieRepository.findById(movieId)
-                .orElseThrow(() -> new ResourceNotFoundException("Movie not found: " + movieId));
+        Movie movie =
+                movieRepository
+                        .findById(movieId)
+                        .orElseThrow(
+                                () -> new ResourceNotFoundException("Movie not found: " + movieId));
 
-        UserMovieList entry = UserMovieList.builder()
-                .user(user)
-                .movie(movie)
-                .listType(listType)
-                .build();
+        UserMovieList entry =
+                UserMovieList.builder().user(user).movie(movie).listType(listType).build();
 
         listRepository.save(entry);
     }

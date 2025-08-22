@@ -1,6 +1,5 @@
 package com.example.finalproject.dto;
 
-
 import com.example.finalproject.entity.ListType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;

@@ -1,18 +1,16 @@
 package com.example.finalproject.service;
 
-
 import com.example.finalproject.dto.UserDTO;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
-import java.util.List;
 
 public interface UserService {
 
     UserDTO createUser(UserDTO userDTO);
 
-//    @Deprecated
-//    List<UserDTO> findAll();
+    //    @Deprecated
+    //    List<UserDTO> findAll();
 
     Page<UserDTO> findAll(Pageable pageable);
 
@@ -25,5 +23,4 @@ public interface UserService {
     void deleteUserByUsername(String username);
 
     void checkAndCreateAdmin();
-
 }

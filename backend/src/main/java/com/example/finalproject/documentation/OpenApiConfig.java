@@ -14,28 +14,36 @@ import org.springframework.context.annotation.Configuration;
         type = SecuritySchemeType.HTTP,
         scheme = "bearer",
         bearerFormat = "JWT",
-        description = "JWT Authorization header using the Bearer scheme"
-)
+        description = "JWT Authorization header using the Bearer scheme")
 public class OpenApiConfig {
 
     @Bean
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
-                .components(new io.swagger.v3.oas.models.Components()
-                        .addSecuritySchemes("bearerAuth", new io.swagger.v3.oas.models.security.SecurityScheme()
-                                .type(io.swagger.v3.oas.models.security.SecurityScheme.Type.HTTP)
-                                .scheme("bearer")
-                                .bearerFormat("JWT")
-                                .description("JWT Authorization header using the Bearer scheme")
-                        ))
-                .addSecurityItem(new io.swagger.v3.oas.models.security.SecurityRequirement()
-                        .addList("bearerAuth"))
-                .info(new Info()
-                        .title("Movie Portal API")
-                        .version("1.0")
-                        .description("API documentation for the Movie Portal application")
-                        .contact(new Contact()
-                                .name("Enes Ağaoğlu")
-                                .email("enes04agaoglu@gmail.com")));
+                .components(
+                        new io.swagger.v3.oas.models.Components()
+                                .addSecuritySchemes(
+                                        "bearerAuth",
+                                        new io.swagger.v3.oas.models.security.SecurityScheme()
+                                                .type(
+                                                        io.swagger.v3.oas.models.security
+                                                                .SecurityScheme.Type.HTTP)
+                                                .scheme("bearer")
+                                                .bearerFormat("JWT")
+                                                .description(
+                                                        "JWT Authorization header using the Bearer"
+                                                                + " scheme")))
+                .addSecurityItem(
+                        new io.swagger.v3.oas.models.security.SecurityRequirement()
+                                .addList("bearerAuth"))
+                .info(
+                        new Info()
+                                .title("Movie Portal API")
+                                .version("1.0")
+                                .description("API documentation for the Movie Portal application")
+                                .contact(
+                                        new Contact()
+                                                .name("Enes Ağaoğlu")
+                                                .email("enes04agaoglu@gmail.com")));
     }
 }

@@ -17,5 +17,4 @@ public interface DirectorService {
     void deleteDirectorById(long id);
 
     Page<DirectorDTO> findAll(Pageable pageable);
-
 }

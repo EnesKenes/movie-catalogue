@@ -26,6 +26,4 @@ public interface MovieService {
     void deleteMovieById(long id);
 
     void deleteMovieByTitle(String title);
-
-
 }

@@ -4,7 +4,6 @@ import lombok.Getter;
 
 @Getter
 public enum SystemRole {
-
     USER("USER"),
     ADMIN("ADMIN");
 
@@ -22,5 +21,4 @@ public enum SystemRole {
         }
         throw new IllegalArgumentException("Invalid role name: " + roleName);
     }
-
 }
