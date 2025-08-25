@@ -87,7 +87,6 @@ const MovieCard = ({ movie, directors = [], onListUpdate, userLists = [], onEdit
         if (listType === 'WATCHLIST') setInWatchlist(false);
         toast({title: "Removed from list", description: `${movie.title} removed from your ${listType.toLowerCase()}`});
       }
-      onListUpdate?.();
     } catch (error) {
       toast({
         variant: "destructive",

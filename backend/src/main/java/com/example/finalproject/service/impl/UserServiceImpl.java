@@ -182,19 +182,15 @@ public class UserServiceImpl implements UserService {
             throw new ResourceNotFoundException("Role 'ADMIN' not found.");
         }
 
-        if (existingAdminOpt.isPresent()) {
-            User existingAdmin = existingAdminOpt.get();
-            existingAdmin.setPassword(passwordEncoder.encode(adminPassword));
-            userRepository.save(existingAdmin);
-        } else {
-            User newAdmin =
-                    User.builder()
-                            .username(adminUsername)
-                            .password(passwordEncoder.encode(adminPassword))
-                            .roles(Set.of(adminRole.get()))
-                            .build();
+        if (existingAdminOpt.isEmpty()) {
+            User newAdmin = User.builder()
+                    .username(adminUsername)
+                    .password(passwordEncoder.encode(adminPassword))
+                    .roles(Set.of(adminRole.get()))
+                    .build();
 
             userRepository.save(newAdmin);
         }
     }
+
 }

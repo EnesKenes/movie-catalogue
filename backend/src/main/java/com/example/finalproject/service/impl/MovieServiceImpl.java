@@ -15,7 +15,11 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.Objects;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -23,6 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 @Service
+@EnableCaching
 public class MovieServiceImpl implements MovieService {
 
     private final MovieRepository movieRepository;
@@ -60,7 +65,7 @@ public class MovieServiceImpl implements MovieService {
                 String fileName =
                         System.currentTimeMillis()
                                 + "_"
-                                + Paths.get(imageFile.getOriginalFilename())
+                                + Paths.get(Objects.requireNonNull(imageFile.getOriginalFilename()))
                                         .getFileName()
                                         .toString();
                 Path targetLocation = this.imageStorageLocation.resolve(fileName);
@@ -80,6 +85,7 @@ public class MovieServiceImpl implements MovieService {
         }
     }
 
+    @Cacheable("moviesPage")
     @Override
     public Page<MovieDTO> findAll(Pageable pageable) {
         return movieRepository.findAll(pageable).map(movieMapper::toMovieDTO);
@@ -90,10 +96,8 @@ public class MovieServiceImpl implements MovieService {
         Movie movie =
                 movieRepository
                         .findById(id)
-                        .orElseThrow(
-                                () ->
-                                        new ResourceNotFoundException(
-                                                "Movie not found with id: " + id));
+                        .orElseThrow(() -> new ResourceNotFoundException("Movie not found with id: " + id));
+
         return movieMapper.toMovieDTO(movie);
     }
 
@@ -150,7 +154,7 @@ public class MovieServiceImpl implements MovieService {
                 String fileName =
                         System.currentTimeMillis()
                                 + "_"
-                                + Paths.get(imageFile.getOriginalFilename()).getFileName();
+                                + Paths.get(Objects.requireNonNull(imageFile.getOriginalFilename())).getFileName();
                 Path targetLocation = this.imageStorageLocation.resolve(fileName);
                 Files.copy(
                         imageFile.getInputStream(),
@@ -188,12 +192,10 @@ public class MovieServiceImpl implements MovieService {
                                         new ResourceNotFoundException(
                                                 "Movie not found with id: " + id));
 
-        // 1. Delete dependent UserMovieList entries
         List<UserMovieList> userMovieLists = userMovieListRepository.findByMovie(movie);
         userMovieListRepository.deleteAll(userMovieLists);
         userMovieListRepository.flush();
 
-        // 2. Delete the image file if it exists
         if (movie.getImagePath() != null) {
             try {
                 // remove leading /images/ to get the file name
@@ -201,12 +203,11 @@ public class MovieServiceImpl implements MovieService {
                 Path filePath = Paths.get("movie-images").resolve(fileName).toAbsolutePath();
                 Files.deleteIfExists(filePath);
             } catch (Exception e) {
-                // optional: log a warning instead of throwing, so deletion isn't blocked
+
                 System.err.println("Could not delete movie image: " + e.getMessage());
             }
         }
 
-        // 3. Delete the movie itself
         movieRepository.delete(movie);
     }
 

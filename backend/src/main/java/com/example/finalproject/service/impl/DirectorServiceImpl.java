@@ -20,19 +20,16 @@ public class DirectorServiceImpl implements DirectorService {
     private final DirectorRepository directorRepository;
     private final DirectorMapper directorMapper;
     private final UserMovieListRepository userMovieListRepository;
-    private final MovieRepository movieRepository;
 
     @Autowired
     public DirectorServiceImpl(
             DirectorRepository directorRepository,
             DirectorMapper directorMapper,
-            UserMovieListRepository userMovieListRepository,
-            MovieRepository movieRepository) {
+            UserMovieListRepository userMovieListRepository) {
 
         this.directorRepository = directorRepository;
         this.directorMapper = directorMapper;
         this.userMovieListRepository = userMovieListRepository;
-        this.movieRepository = movieRepository;
     }
 
     @Override
