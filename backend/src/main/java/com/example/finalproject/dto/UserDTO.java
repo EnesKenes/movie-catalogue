@@ -19,18 +19,15 @@ public class UserDTO {
     @Schema(description = "Username of the user", example = "user1")
     private String username;
 
-    @Schema(
-            description =
-                    "Password of the user, only used when registering a new user and never returned"
-                            + " in a response")
+    @Schema(description = "Email of the user", example = "email@domain.com")
+    private String email;
+
+    @Schema(description = "Password of the user, only used when registering a new user and never returned in a response")
     private String password;
 
     @Schema(description = "DTO objects of the roles the user has")
     private Set<RoleDTO> roles;
 
-    @Schema(
-            description =
-                    "DTO objects of the movies registered to the user's watch list or favorites"
-                            + " list")
+    @Schema(description = "DTO objects of the movies registered to the user's watch list or favorites list")
     private Set<UserMovieListDTO> userMovieLists;
 }

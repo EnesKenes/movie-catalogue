@@ -22,5 +22,7 @@ public interface UserService {
 
     void deleteUserByUsername(String username);
 
+    public UserDTO findByUsernameOrEmail(String identifier);
+
     void checkAndCreateAdmin();
 }

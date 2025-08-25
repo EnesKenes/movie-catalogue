@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -160,6 +161,14 @@ public class UserServiceImpl implements UserService {
         }
     }
 
+    public UserDTO findByUsernameOrEmail(String identifier) {
+        User user = userRepository.findByUsername(identifier)
+                .orElseGet(() -> userRepository.findByEmail(identifier)
+                        .orElseThrow(() -> new UsernameNotFoundException("User not found")));
+
+        return userMapper.toUserDTO(user);
+    }
+
     @Transactional
     @Override
     public void checkAndCreateAdmin() {
@@ -185,6 +194,7 @@ public class UserServiceImpl implements UserService {
         if (existingAdminOpt.isEmpty()) {
             User newAdmin = User.builder()
                     .username(adminUsername)
+                    .email("admin@admin.com") // 👈 fixed email for admin
                     .password(passwordEncoder.encode(adminPassword))
                     .roles(Set.of(adminRole.get()))
                     .build();

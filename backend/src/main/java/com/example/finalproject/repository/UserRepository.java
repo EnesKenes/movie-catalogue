@@ -20,4 +20,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     int deleteByUsername(String username);
 
     Optional<List<User>> findByUsernameContainingIgnoreCase(String username);
+
+    Optional<User> findByEmail(String email);
+
 }

@@ -8,14 +8,11 @@ import com.example.finalproject.mapper.RatingMapper;
 import com.example.finalproject.repository.RatingRepository;
 import com.example.finalproject.service.RatingService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.Cacheable;
-import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
 @Service
-@EnableCaching
 public class RatingServiceImpl implements RatingService {
 
     private final RatingRepository ratingRepository;
@@ -37,7 +34,7 @@ public class RatingServiceImpl implements RatingService {
         }
 
         Optional<Rating> existing = ratingRepository
-                .findByUserIdAndMovieId(
+                .findByUser_IdAndMovie_Id(
                         ratingDTO.getUser().getId(),
                         ratingDTO.getMovie().getId());
 
@@ -54,17 +51,15 @@ public class RatingServiceImpl implements RatingService {
         return ratingMapper.toDTO(saved);
     }
 
-    @Cacheable("ratingAverage")
     @Override
     public Double getAverageRating(Long movieId) {
         Double avg = ratingRepository.findAverageRatingByMovieId(movieId);
         return avg != null ? avg : 0.0;
     }
 
-    @Cacheable("userMovieRating")
     @Override
     public RatingDTO getUserRating(Long userId, Long movieId) {
-        return ratingRepository.findByUserIdAndMovieId(userId, movieId)
+        return ratingRepository.findByUser_IdAndMovie_Id(userId, movieId)
                 .map(ratingMapper::toDTO)
                 .orElse(null);
     }

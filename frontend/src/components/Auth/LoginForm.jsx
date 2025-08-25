@@ -84,7 +84,7 @@ const LoginForm = () => {
                 <Input
                   id="username"
                   type="text"
-                  placeholder="Enter your username"
+                  placeholder="Enter username or email"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   required
@@ -100,7 +100,7 @@ const LoginForm = () => {
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    placeholder="Enter your password"
+                    placeholder="Enter password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required

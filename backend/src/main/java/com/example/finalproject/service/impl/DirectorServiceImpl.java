@@ -5,7 +5,6 @@ import com.example.finalproject.entity.Director;
 import com.example.finalproject.exception.ResourceNotFoundException;
 import com.example.finalproject.mapper.DirectorMapper;
 import com.example.finalproject.repository.DirectorRepository;
-import com.example.finalproject.repository.MovieRepository;
 import com.example.finalproject.repository.UserMovieListRepository;
 import com.example.finalproject.service.DirectorService;
 import org.springframework.beans.factory.annotation.Autowired;

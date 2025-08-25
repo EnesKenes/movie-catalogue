@@ -12,6 +12,7 @@ import {useToast} from '../../hooks/use-toast';
 const RegisterForm = () => {
   const [formData, setFormData] = useState({
     username: '',
+    email: '',
     password: '',
     confirmPassword: ''
   });
@@ -34,12 +35,25 @@ const RegisterForm = () => {
     return errors;
   };
 
+  const validateEmail = (email) => {
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(email);
+  };
+
   const handleInputChange = (e) => {
-    const {name, value} = e.target;
-    setFormData(prev => ({...prev, [name]: value}));
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
 
     if (name === 'password') {
       setPasswordErrors(validatePassword(value));
+    }
+
+    if (name === 'email') {
+      if (!validateEmail(value)) {
+        setError('Invalid email format');
+      } else {
+        setError('');
+      }
     }
 
     setError('');
@@ -65,6 +79,7 @@ const RegisterForm = () => {
     try {
       const userData = await register({
         username: formData.username,
+        email: formData.email,
         password: formData.password,
         roles: [{name: 'USER'}]
       });
@@ -131,6 +146,21 @@ const RegisterForm = () => {
                   className="px-4 py-3 rounded-xl transition-shadow duration-300 focus:shadow-glow-accent"
                 />
               </div>
+
+              <div className="space-y-2 mt-2">
+                <Label htmlFor="email" className="font-medium">Email</Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="Enter your email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  required
+                  className="px-4 py-3 rounded-xl transition-shadow duration-300 focus:shadow-glow-accent"
+                />
+              </div>
+
 
               <div className="space-y-2 mt-2">
                 <Label htmlFor="password" className="font-medium">Password</Label>

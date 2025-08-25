@@ -78,7 +78,7 @@ public class AuthController {
                 userDetailsService.loadUserByUsername(authRequest.getUsername());
         final String jwt = jwtUtil.generateToken(userDetails);
 
-        UserDTO userDTO = userService.findByUsername(authRequest.getUsername());
+        UserDTO userDTO = userService.findByUsernameOrEmail(authRequest.getUsername());
 
         return new AuthResponse(jwt, userDTO); // pass whole DTO now
     }

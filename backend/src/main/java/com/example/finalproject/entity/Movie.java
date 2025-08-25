@@ -7,6 +7,9 @@ import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.SuperBuilder;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @EqualsAndHashCode(callSuper = true, onlyExplicitlyIncluded = true)
 @Data
 @SuperBuilder
@@ -32,4 +35,13 @@ public class Movie extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "director_id")
     private Director director;
+
+    @OneToMany(
+            mappedBy = "movie",
+            cascade = CascadeType.REMOVE,
+            orphanRemoval = true,
+            fetch = FetchType.LAZY
+    )
+    private Set<Rating> ratings = new HashSet<>();
+
 }

@@ -111,9 +111,10 @@ class ApiService {
     return this.request(`/api/movies/${id}`);
   }
 
-  async getPagedMovies(page = 0, size = 10) {
+  async getPagedMovies(page = 0, size = 10, filters = {}) {
+    // filters: {title, directorName, genre, year}
     return this.request(`/api/movies/paged`, {
-      params: {page, size}
+      params: {page, size, ...filters}
     });
   }
 
