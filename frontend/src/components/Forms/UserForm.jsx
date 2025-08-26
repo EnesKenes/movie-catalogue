@@ -1,16 +1,34 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Badge } from "../ui/badge";
+import apiService from "../../services/api"; // make sure the path is correct
 
-import {Button} from "../ui/button";
-import {Input} from "../ui/input";
-import {Badge} from "../ui/badge";
+const UserForm = ({ user, onChange, onSubmit, onCancel, isEditing, setUser }) => {
+  const [availableRoles, setAvailableRoles] = useState([]);
 
-const UserForm = ({user, onChange, onSubmit, onCancel, isEditing, setUser}) => {
+  useEffect(() => {
+    const fetchRoles = async () => {
+      try {
+        const response = await apiService.getRoles();
+        const rolesArray = Array.isArray(response)
+          ? response
+          : response.data ?? response.content ?? [];
+        setAvailableRoles(rolesArray);
+      } catch (err) {
+        console.error("Failed to fetch roles", err);
+        setAvailableRoles([]);
+      }
+    };
+    fetchRoles();
+  }, []);
+
   const toggleRole = (roleName) => {
     const hasRole = user.roles.some(r => r.name === roleName);
     const updatedRoles = hasRole
       ? user.roles.filter(r => r.name !== roleName)
-      : [...user.roles, {id: roleName, name: roleName}];
-    setUser({...user, roles: updatedRoles});
+      : [...user.roles, { id: roleName, name: roleName }];
+    setUser({ ...user, roles: updatedRoles });
   };
 
   return (
@@ -43,7 +61,8 @@ const UserForm = ({user, onChange, onSubmit, onCancel, isEditing, setUser}) => {
       <div>
         <label className="block text-sm font-medium text-muted-foreground mb-1">Roles</label>
         <div className="flex gap-2 flex-wrap">
-          {["USER", "ADMIN"].map(roleName => {
+          {availableRoles.map(role => {
+            const roleName = role.name;
             const hasRole = user.roles.some(r => r.name === roleName);
             return (
               <Badge

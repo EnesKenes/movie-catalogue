@@ -118,11 +118,13 @@ const RegisterForm = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {error && (
-              <Alert variant="destructive" className="mb-5 rounded-lg shadow-md">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
+            <div className="pb-4">
+              {error && (
+                <Alert variant="destructive" className="mb-5 rounded-lg shadow-md">
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
+              )}
+            </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">

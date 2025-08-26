@@ -238,7 +238,6 @@ class ApiService {
 
   async ping() {
     // You can call a lightweight endpoint like '/api/health' or just '/' if it returns 200
-    // Using GET method without any body
     return this.request('/api/health');
   }
 
@@ -259,6 +258,11 @@ class ApiService {
   async getUserRating(userId, movieId) {
     // Returns the rating a specific user gave a specific movie
     return this.request(`/api/ratings/movie/${movieId}/user/${userId}`);
+  }
+
+  // Roles
+  async getRoles() {
+    return this.request('/api/roles');
   }
 
 }

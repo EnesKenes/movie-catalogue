@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Card, CardContent} from '../../components/ui/card';
 import {Button} from '../../components/ui/button';
 import {Input} from '../../components/ui/input';
@@ -39,19 +39,23 @@ const stringToHSL = (str) => {
   return `hsl(${hue}, 70%, 50%)`;
 };
 
-
 // Reusable component: Roles Badge
-const RoleBadges = ({ roles, onToggle, isEditable = false }) => {
+const RoleBadges = ({ roles, selectedRoles = [], onToggle, isEditable = false }) => {
   return (
     <div className="flex flex-wrap gap-2">
       {roles.map(role => {
         const roleName = typeof role === 'string' ? role : role.name;
-        const hasRole = true;
+        const hasRole = selectedRoles.some(r => r.name === roleName) || !isEditable;
         const color = stringToHSL(roleName);
+
         return (
           <Badge
             key={roleName}
-            style={{ backgroundColor: color, color: '#fff' }}
+            style={{
+              backgroundColor: color,
+              color: '#fff',
+              opacity: hasRole ? 1 : 0.5,
+            }}
             className={isEditable ? "cursor-pointer select-none" : "text-xs"}
             onClick={isEditable ? () => onToggle(roleName) : undefined}
           >
@@ -64,9 +68,6 @@ const RoleBadges = ({ roles, onToggle, isEditable = false }) => {
   );
 };
 
-
-
-// Reusable component: User Card
 const UserCard = ({user, onEdit, onDelete, onViewDetails}) => {
   const isAdmin = user.roles?.some(role => role.name === 'ADMIN');
   return (
@@ -145,6 +146,23 @@ const UsersManager = () => {
   const [newUser, setNewUser] = useState({username: '', password: '', roles: []});
   const [detailsUser, setDetailsUser] = useState(null);
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [availableRoles, setAvailableRoles] = useState([]);
+
+  useEffect(() => {
+    const fetchRoles = async () => {
+      try {
+        const response = await apiService.getRoles();
+        const rolesArray = Array.isArray(response)
+          ? response
+          : response.data ?? response.content ?? [];
+        setAvailableRoles(rolesArray);
+      } catch (err) {
+        console.error("Failed to fetch roles", err);
+        setAvailableRoles([]);
+      }
+    };
+    fetchRoles();
+  }, []);
 
   const handleDeleteUser = async (username) => {
     try {
@@ -161,7 +179,10 @@ const UsersManager = () => {
     try {
       const payload = {
         username: editedUsername,
-        roles: editedRoles.map(r => ({id: ROLE_IDS[r.name], name: r.name}))
+        roles: editedRoles.map(r => {
+          const role = availableRoles.find(ar => ar.name === r.name);
+          return { id: role?.id, name: r.name };
+        })
       };
       await apiService.updateUser(editUser.username, payload);
       toast({title: "Success", description: "User updated successfully"});
@@ -198,10 +219,12 @@ const UsersManager = () => {
 
   const toggleRole = (roleName, isEdit = false) => {
     const state = isEdit ? editedRoles : newUser.roles;
-    const setter = isEdit ? setEditedRoles : (val) => setNewUser(prev => ({...prev, roles: val}));
+    const setter = isEdit
+      ? setEditedRoles
+      : (val) => setNewUser(prev => ({ ...prev, roles: val }));
 
     const hasRole = state.some(r => r.name === roleName);
-    setter(hasRole ? state.filter(r => r.name !== roleName) : [...state, {name: roleName}]);
+    setter(hasRole ? state.filter(r => r.name !== roleName) : [...state, { name: roleName }]);
   };
 
   const filteredUsers = applyFilters(users);
@@ -330,11 +353,16 @@ const UsersManager = () => {
               </DialogHeader>
               {!!detailsUser && (
                 <div className="space-y-3">
-                  {['Username', 'User ID'].map((label) => (
+                  {['Username', 'User ID', 'Email'].map((label) => (
                     <div key={label}>
                       <span className="text-sm text-muted-foreground">{label}</span>
-                      <div
-                        className="font-medium text-foreground">{label === 'Username' ? detailsUser.username : detailsUser.id}</div>
+                      <div className="font-medium text-foreground">
+                        {label === 'Username'
+                          ? detailsUser.username
+                          : label === 'User ID'
+                            ? detailsUser.id
+                            : detailsUser.email}
+                      </div>
                     </div>
                   ))}
                   <div>
@@ -345,6 +373,7 @@ const UsersManager = () => {
               )}
             </DialogContent>
           </Dialog>
+
 
           {/* Edit User Dialog */}
           <Dialog open={!!editUser} onOpenChange={(open) => !open && setEditUser(null)}>
@@ -360,7 +389,12 @@ const UsersManager = () => {
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-muted-foreground mb-1">Roles</label>
-                    <RoleBadges roles={ROLE_NAMES} onToggle={(r) => toggleRole(r, true)} isEditable/>
+                    <RoleBadges
+                      roles={availableRoles}
+                      selectedRoles={editedRoles}
+                      onToggle={(r) => toggleRole(r, true)}
+                      isEditable
+                    />
                   </div>
                   <div className="flex justify-end gap-2">
                     <Button variant="outline" onClick={() => setEditUser(null)}>Cancel</Button>
