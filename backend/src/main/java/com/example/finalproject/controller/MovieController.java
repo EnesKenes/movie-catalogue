@@ -77,17 +77,11 @@ public class MovieController {
     @GetMapping("/paged")
     public ResponseEntity<Page<MovieDTO>> findAllPaged(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(required = false) String title,
-            @RequestParam(required = false) String directorName,
-            @RequestParam(required = false) String genre,
-            @RequestParam(required = false) Integer year) {
-
+            @RequestParam(defaultValue = "10") int size) {
         Pageable pageable = PageRequest.of(page, size);
-        Page<MovieDTO> pagedMovies = movieService.findAllFiltered(title, directorName, genre, year, pageable);
+        Page<MovieDTO> pagedMovies = movieService.findAll(pageable);
         return ResponseEntity.ok(pagedMovies);
     }
-
 
     @Operation(summary = "Retrieve movie by ID", description = "Returns a movie with the given ID.")
     @ApiResponses({

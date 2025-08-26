@@ -8,6 +8,7 @@ import {useAuth} from '../../contexts/AuthContext';
 import {Link, useNavigate} from 'react-router-dom';
 import {Eye, EyeOff, Film, Loader2} from 'lucide-react';
 import {useToast} from '../../hooks/use-toast';
+import LogoHeader from "../ui/LogoHeader.jsx";
 
 const LoginForm = () => {
   const [username, setUsername] = useState('');
@@ -53,16 +54,7 @@ const LoginForm = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-hero p-6">
       <div className="w-full max-w-md">
-        <div className="text-center mb-10">
-          <h1
-            className="flex items-center justify-center text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent  px-4 py-2 shadow-lg shadow-primary/30 select-none inline-block">
-            <Film className="h-10 w-10 text-primary-foreground mr-3"/>
-            CinePortal
-          </h1>
-          {/*<p className="text-muted-foreground mt-3 tracking-wide font-semibold text-sm">*/}
-          {/*  Your gateway to cinema*/}
-          {/*</p>*/}
-        </div>
+        <LogoHeader/>
 
         <Card className="bg-gradient-card border-border shadow-xl shadow-black/25 rounded-2xl">
           <CardHeader className="space-y-2">
@@ -72,11 +64,14 @@ const LoginForm = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {error && (
-              <Alert variant="destructive" className="mb-5 rounded-lg shadow-md">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
+
+            <div className="pb-4">
+              {error && (
+                <Alert variant="destructive" className="mb-5 rounded-lg shadow-md">
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
+              )}
+            </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
@@ -141,8 +136,7 @@ const LoginForm = () => {
               </Button>
             </form>
 
-            <div className="mt-8 text-center">
-              <p className="text-sm text-muted-foreground">
+            <div className="mt-8 text-center text-sm text-muted-foreground ">
                 Don't have an account?{' '}
                 <Link
                   to="/register"
@@ -150,7 +144,16 @@ const LoginForm = () => {
                 >
                   Sign up
                 </Link>
-              </p>
+
+                <div className="mt-4 text-center">
+                  <Link
+                    to="/forgot-password"
+                    className="text-primary font-semibold hover:text-primary-hover transition-colors"
+                  >
+                    Forgot Password?
+                  </Link>
+                </div>
+
             </div>
           </CardContent>
         </Card>

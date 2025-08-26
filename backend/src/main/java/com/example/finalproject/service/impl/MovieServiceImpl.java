@@ -88,32 +88,6 @@ public class MovieServiceImpl implements MovieService {
     }
 
     @Override
-    public Page<MovieDTO> findAllFiltered(String title, String directorName, String genre, Integer year, Pageable pageable) {
-
-        // Start with all movies
-        Page<Movie> movies = movieRepository.findAll(pageable);
-
-        // Apply filters dynamically
-        if (title != null && !title.isEmpty()) {
-            movies = movieRepository.findByTitleContainingIgnoreCase(title, pageable);
-        }
-
-        if (directorName != null && !directorName.isEmpty()) {
-            movies = movieRepository.findByDirector_NameContainingIgnoreCase(directorName, pageable);
-        }
-
-        if (genre != null && !genre.isEmpty()) {
-            movies = movieRepository.findByGenreContainingIgnoreCase(genre, pageable);
-        }
-
-        if (year != null) {
-            movies = movieRepository.findByYear(year, pageable);
-        }
-
-        return movies.map(movieMapper::toMovieDTO);
-    }
-
-    @Override
     public MovieDTO findById(long id) {
         Movie movie =
                 movieRepository

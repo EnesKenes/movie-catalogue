@@ -6,6 +6,8 @@ import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -30,6 +32,10 @@ public class User extends BaseEntity {
     private String email;
 
     @Column(nullable = false)
+    @Size(min = 6, message = "Password must be at least 6 characters")
+    @Pattern(regexp = ".*[A-Z].*", message = "Password must contain an uppercase letter")
+    @Pattern(regexp = ".*[a-z].*", message = "Password must contain a lowercase letter")
+    @Pattern(regexp = ".*\\d.*", message = "Password must contain a number")
     private String password;
 
     @ManyToMany(fetch = FetchType.EAGER, cascade = { CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE })

@@ -8,6 +8,7 @@ import {useAuth} from '../../contexts/AuthContext';
 import {Link, useNavigate} from 'react-router-dom';
 import {CheckCircle, Eye, EyeOff, Film, Loader2} from 'lucide-react';
 import {useToast} from '../../hooks/use-toast';
+import LogoHeader from "../ui/LogoHeader.jsx";
 
 const RegisterForm = () => {
   const [formData, setFormData] = useState({
@@ -107,16 +108,7 @@ const RegisterForm = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-hero p-6">
       <div className="w-full max-w-md">
-        <div className="text-center mb-10">
-          <h1
-            className="flex items-center justify-center text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent px-4 py-2 shadow-lg shadow-primary/30 select-none inline-block">
-            <Film className="h-10 w-10 text-primary-foreground mr-3"/>
-            CinePortal
-          </h1>
-          {/*<p className="text-muted-foreground mt-3 tracking-wide font-semibold text-sm">*/}
-          {/*  Join the cinema community*/}
-          {/*</p>*/}
-        </div>
+        <LogoHeader/>
 
         <Card className="bg-gradient-card border-border shadow-xl shadow-black/25 rounded-2xl">
           <CardHeader className="space-y-2">

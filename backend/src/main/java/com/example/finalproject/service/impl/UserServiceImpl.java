@@ -34,6 +34,7 @@ public class UserServiceImpl implements UserService {
             RoleRepository roleRepository,
             PasswordEncoder passwordEncoder,
             UserMapper userMapper) {
+
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.passwordEncoder = passwordEncoder;
@@ -77,6 +78,25 @@ public class UserServiceImpl implements UserService {
     @Override
     public Page<UserDTO> findAll(Pageable pageable) {
         return userRepository.findAll(pageable).map(userMapper::toUserDTO);
+    }
+
+    @Override
+    public User getUserEntityByEmail(String email) {
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
+    }
+
+    @Override
+    public UserDTO findByEmail(String email) {
+        return userMapper.toUserDTO(
+                userRepository
+                        .findByEmail(email)
+                        .orElseThrow(
+                                () ->
+                                        new ResourceNotFoundException(
+                                                "User with email '"
+                                                        + email
+                                                        + "' not found.")));
     }
 
     @Override

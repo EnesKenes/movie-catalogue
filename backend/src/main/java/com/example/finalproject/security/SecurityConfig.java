@@ -68,6 +68,10 @@ public class SecurityConfig {
                                         // registration (open only if you allow self-signup)
                                         .requestMatchers(HttpMethod.POST, "/api/users").permitAll()
 
+                                        // forgot password
+                                        .requestMatchers(HttpMethod.POST, "/auth/forgot-password").permitAll()
+                                        .requestMatchers(HttpMethod.POST, "/auth/reset-password").permitAll()
+
                                         // rating endpoints
                                         .requestMatchers(HttpMethod.POST, "/api/ratings").hasRole("USER") // add/update rating
                                         .requestMatchers(HttpMethod.GET, "/api/ratings/movie/*/user/*").hasAnyRole("USER", "ADMIN") // user's rating

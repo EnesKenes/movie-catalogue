@@ -2,6 +2,10 @@ package com.example.finalproject.dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Set;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,9 +24,14 @@ public class UserDTO {
     private String username;
 
     @Schema(description = "Email of the user", example = "email@domain.com")
+    @Email(message = "Invalid email format")
     private String email;
 
     @Schema(description = "Password of the user, only used when registering a new user and never returned in a response")
+    @Size(min = 6, message = "Password must be at least 6 characters")
+    @Pattern(regexp = ".*[A-Z].*", message = "Password must contain an uppercase letter")
+    @Pattern(regexp = ".*[a-z].*", message = "Password must contain a lowercase letter")
+    @Pattern(regexp = ".*\\d.*", message = "Password must contain a number")
     private String password;
 
     @Schema(description = "DTO objects of the roles the user has")

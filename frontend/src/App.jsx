@@ -15,6 +15,8 @@ import MoviesManager from "./pages/admin/MoviesManager";
 import UsersManager from "./pages/admin/UsersManager";
 import DirectorsManager from "./pages/admin/DirectorsManager";
 import NotFound from "./pages/NotFound";
+import ForgotPassword from "./components/Auth/ForgotPassword";
+import ResetPassword from "./components/Auth/ResetPassword";
 
 const queryClient = new QueryClient();
 
@@ -30,8 +32,10 @@ const App = () => (
             <Route path="/" element={<Navigate to="/movies" replace/>}/>
 
             {/* Public routes */}
-            <Route path="/login" element={<LoginForm/>}/>
-            <Route path="/register" element={<RegisterForm/>}/>
+            <Route path="/login" element={<LoginForm />} />
+            <Route path="/register" element={<RegisterForm />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
             {/* Protected user routes (block admins) */}
             <Route path="/movies" element={

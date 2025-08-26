@@ -151,7 +151,7 @@ const MovieCard = ({ movie, directors = [], onListUpdate, userLists = [], onEdit
 
             {/* Global Rating */}
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <FaStar className="mb-1 h-4 w-4"  /><span>{avgRating.toFixed(1)} / 5</span>
+              <FaStar className="mb-1 h-4 w-4"  /><span>{avgRating.toFixed(1)} / 5.0</span>
             </div>
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground">

@@ -11,8 +11,6 @@ public interface MovieService {
 
     Page<MovieDTO> findAll(Pageable pageable);
 
-    Page<MovieDTO> findAllFiltered(String title, String directorName, String genre, Integer year, Pageable pageable);
-
     MovieDTO findById(long id);
 
     Page<MovieDTO> findByTitle(String title, Pageable pageable);
