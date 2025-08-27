@@ -27,21 +27,24 @@ const MoviesManager = () => {
     (page, size) => {
       const {searchTerm, searchType, genre, year} = filters;
 
-      // Choose endpoint based on searchType
-      if (searchType === 'title' && searchTerm.trim()) {
-        return apiService.searchMoviesByTitle(searchTerm, page, size);
-      }
-      if (searchType === 'director' && searchTerm.trim()) {
-        return apiService.searchMoviesByDirector(searchTerm, page, size);
-      }
-      if (searchType === 'genre' && genre) {
-        return apiService.searchMoviesByGenre(genre, page, size);
-      }
-      if (searchType === 'year' && year) {
-        return apiService.searchMoviesByYear(year, page, size);
+      if (searchTerm.trim()) {
+        switch (searchType) {
+          case 'title':
+            return apiService.searchMoviesByTitle(searchTerm, page, size);
+          case 'director':
+            return apiService.searchMoviesByDirector(searchTerm, page, size);
+          case 'year':
+            return apiService.searchMoviesByYear(searchTerm, page, size);
+          case 'genre':
+            return apiService.searchMoviesByGenre(searchTerm, page, size);
+          default:
+            break;
+        }
       }
 
-      // fallback
+      if (year) return apiService.searchMoviesByYear(year, page, size);
+      if (genre) return apiService.searchMoviesByGenre(genre, page, size);
+
       return apiService.getPagedMovies(page, size);
     },
     [filters]
@@ -190,7 +193,7 @@ const MoviesManager = () => {
             onSearch={(newFilters) => setFilters(newFilters)}
             onClear={() => setFilters({searchTerm: '', searchType: 'title', genre: '', year: ''})}
             initialFilters={filters}
-            // showFilters
+            showFilters
           />
 
           {/* Movies List */}
