@@ -227,7 +227,12 @@ const UsersManager = () => {
     setter(hasRole ? state.filter(r => r.name !== roleName) : [...state, { name: roleName }]);
   };
 
-  const filteredUsers = applyFilters(users);
+  const filteredUsers = users.filter(user => {
+
+    const searchTerm = filters.searchTerm?.toLowerCase() || '';
+
+    return user.username.toLowerCase().includes(searchTerm);x
+  });
 
   if (loading) {
     return (

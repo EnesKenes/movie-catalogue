@@ -16,30 +16,50 @@ import Pagination from "../../components/Layout/Pagination";
 import MovieGrid from "../../components/Movies/MovieGrid";
 import {usePagedData} from "../../hooks/usePagedData";
 import {useEntityManagement} from "../../hooks/useEntityManagement";
+import {useCallback} from "react";
 
 const MoviesManager = () => {
   const {toast} = useToast();
 
   // custom hooks for pagination and entity management
+  const [filters, setFilters] = useState({ searchTerm: '', searchType: 'title', genre: '', year: '' });
+
+  const fetchMoviesPaged = useCallback(
+    (page, size) => {
+      const { searchTerm, searchType, genre, year } = filters;
+
+      // Choose endpoint based on searchType
+      if (searchType === 'title' && searchTerm.trim()) {
+        return apiService.searchMoviesByTitle(searchTerm, page, size);
+      }
+      if (searchType === 'director' && searchTerm.trim()) {
+        return apiService.searchMoviesByDirector(searchTerm, page, size);
+      }
+      if (searchType === 'genre' && genre) {
+        return apiService.searchMoviesByGenre(genre, page, size);
+      }
+      if (searchType === 'year' && year) {
+        return apiService.searchMoviesByYear(year, page, size);
+      }
+
+      // fallback
+      return apiService.getPagedMovies(page, size);
+    },
+    [filters]
+  );
+
   const {
     data: movies,
     loading,
     refetch: fetchMovies,
     ...pagination
-  } = usePagedData(
-    (page, size) => apiService.getPagedMovies(page, size),
-    [],
-    10
-  );
+  } = usePagedData(fetchMoviesPaged, [], 10);
 
   const {
     isCreateOpen,
     setIsCreateOpen,
     editingEntity: editingMovie,
     setEditingEntity: setEditingMovie,
-    filters,
-    setFilters,
-    applyFilters
   } = useEntityManagement(null, 'Movie');
 
   const [directors, setDirectors] = useState([]);
@@ -47,9 +67,10 @@ const MoviesManager = () => {
   const [searchParams] = useSearchParams();
 
   useEffect(() => {
-    if (searchParams.get('create')) setIsCreateOpen(true);
-    fetchDirectors();
-  }, [searchParams]);
+    if (pagination.goToPage) {
+      pagination.goToPage(0); // always fetch fresh data when filters change
+    }
+  }, [filters]);
 
   const fetchDirectors = async () => {
     try {
@@ -90,8 +111,6 @@ const MoviesManager = () => {
   const handleEditingMovieChange = (form) => {
     setEditingMovie({...editingMovie, ...form});
   };
-
-  const filteredMovies = applyFilters(movies);
 
   if (loading) {
     return (
@@ -157,7 +176,7 @@ const MoviesManager = () => {
           </div>
 
           {/* Pagination Top */}
-          {filteredMovies.length > 0 && (
+          {movies.length > 0 && (
             <Pagination
               page={pagination.page}
               totalPages={pagination.totalPages}
@@ -170,14 +189,14 @@ const MoviesManager = () => {
           {/* Search Bar */}
           <SearchBar
             onSearch={(newFilters) => setFilters(newFilters)}
-            onClear={() => setFilters({searchTerm: '', searchType: 'title', genre: '', year: ''})}
+            onClear={() => setFilters({ searchTerm: '', searchType: 'title', genre: '', year: '' })}
             initialFilters={filters}
-            showFilters
+            // showFilters
           />
 
           {/* Movies List */}
           <MovieGrid
-            movies={filteredMovies}
+            movies={movies}
             loading={loading}
             handleListUpdate={fetchMovies}
             onEdit={(movie) => setEditingMovie(movie)}
@@ -216,7 +235,7 @@ const MoviesManager = () => {
             </Dialog>
           )}
 
-          {filteredMovies.length === 0 && (
+          {movies.length === 0 && (
             <Card className="bg-gradient-card border-border">
               <CardContent className="p-12 text-center">
                 <Film className="h-12 w-12 text-muted-foreground mx-auto"/>
@@ -237,7 +256,7 @@ const MoviesManager = () => {
           )}
 
           {/* Pagination Bottom */}
-          {filteredMovies.length > 0 && (
+          {movies.length > 0 && (
             <Pagination
               page={pagination.page}
               totalPages={pagination.totalPages}
