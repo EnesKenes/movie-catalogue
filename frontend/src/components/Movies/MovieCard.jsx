@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
-import { Card, CardContent } from '../ui/card';
-import { Button } from '../ui/button';
-import { Badge } from '../ui/badge';
-import { useAuth } from '../../contexts/AuthContext';
+import React, {useEffect, useState} from 'react';
+import {Card, CardContent} from '../ui/card';
+import {Button} from '../ui/button';
+import {Badge} from '../ui/badge';
+import {useAuth} from '../../contexts/AuthContext';
 import apiService from '../../services/api';
-import { Bookmark, Calendar, Edit, Heart, Trash2, User } from 'lucide-react';
-import { useToast } from '../../hooks/use-toast';
+import {Bookmark, Calendar, Edit, Heart, Trash2, User} from 'lucide-react';
+import {useToast} from '../../hooks/use-toast';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -17,12 +17,12 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger
 } from '../ui/alert-dialog';
-import { FaStar, FaStarHalfAlt, FaRegStar } from 'react-icons/fa';
+import {FaRegStar, FaStar, FaStarHalfAlt} from 'react-icons/fa';
 
-const MovieCard = ({ movie, directors = [], onListUpdate, userLists = [], onEdit, onDelete }) => {
-  const { user } = useAuth();
+const MovieCard = ({movie, directors = [], onListUpdate, userLists = [], onEdit, onDelete}) => {
+  const {user} = useAuth();
   const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
+  const {toast} = useToast();
   const [inFavorites, setInFavorites] = useState(false);
   const [inWatchlist, setInWatchlist] = useState(false);
 
@@ -57,17 +57,17 @@ const MovieCard = ({ movie, directors = [], onListUpdate, userLists = [], onEdit
     if (!user?.id) return;
     try {
       await apiService.rateMovie({
-        user: { id: user.id },
-        movie: { id: movie.id },
+        user: {id: user.id},
+        movie: {id: movie.id},
         rating: value
       });
       setUserRating(value);
       const avg = await apiService.getAverageRating(movie.id);
       setAvgRating(avg || 0);
-      toast({ title: "Rating submitted", description: `You rated "${movie.title}" ${value} stars` });
+      toast({title: "Rating submitted", description: `You rated "${movie.title}" ${value} stars`});
     } catch (err) {
       console.error('Failed to rate movie', err);
-      toast({ variant: 'destructive', title: 'Error', description: 'Failed to rate movie' });
+      toast({variant: 'destructive', title: 'Error', description: 'Failed to rate movie'});
     }
   };
 
@@ -98,15 +98,15 @@ const MovieCard = ({ movie, directors = [], onListUpdate, userLists = [], onEdit
     }
   };
 
-  const StarRating = ({ rating, onRate }) => {
+  const StarRating = ({rating, onRate}) => {
     const [hover, setHover] = useState(0);
     const starSize = 28;
 
     const getStarIcon = (starIndex) => {
       const displayRating = hover || rating;
-      if (displayRating >= starIndex) return <FaStar className="text-yellow-400" size={starSize} />;
-      if (displayRating + 0.5 >= starIndex) return <FaStarHalfAlt className="text-yellow-400" size={starSize} />;
-      return <FaRegStar className="text-gray-300" size={starSize} />;
+      if (displayRating >= starIndex) return <FaStar className="text-yellow-400" size={starSize}/>;
+      if (displayRating + 0.5 >= starIndex) return <FaStarHalfAlt className="text-yellow-400" size={starSize}/>;
+      return <FaRegStar className="text-gray-300" size={starSize}/>;
     };
 
     return (
@@ -137,38 +137,41 @@ const MovieCard = ({ movie, directors = [], onListUpdate, userLists = [], onEdit
 
 
   return (
-    <Card className="relative group bg-gradient-card border-border hover:shadow-card transition-all duration-300 hover:scale-[1.02] overflow-hidden">
+    <Card
+      className="relative group bg-gradient-card border-border hover:shadow-card transition-all duration-300 hover:scale-[1.02] overflow-hidden">
       <div className="flex items-center gap-4 p-4 relative">
         {/* Movie Image */}
-        <div className="flex-shrink-0 relative" style={{ width: '240px' }}>
-          <img src={movie.imagePath || '/placeholder.jpg'} alt={movie.title} className="object-contain rounded-md" />
+        <div className="flex-shrink-0 relative" style={{width: '240px'}}>
+          <img src={movie.imagePath || '/placeholder.jpg'} alt={movie.title} className="object-contain rounded-md"/>
         </div>
 
         {/* Movie Info */}
         <CardContent className="p-0 flex-1 space-y-3">
           <div className="space-y-2">
-            <h3 className="font-semibold text-lg line-clamp-2 text-foreground group-hover:text-primary transition-colors">{movie.title}</h3>
+            <h3
+              className="font-semibold text-lg line-clamp-2 text-foreground group-hover:text-primary transition-colors">{movie.title}</h3>
 
             {/* Global Rating */}
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <FaStar className="mb-1 h-4 w-4"  /><span>{avgRating.toFixed(1)} / 5.0</span>
+              <FaStar className="mb-1 h-4 w-4"/><span>{avgRating.toFixed(1)} / 5.0</span>
             </div>
 
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Calendar className="mb-1 h-4 w-4" /><span>{movie.year}</span>
+              <Calendar className="mb-1 h-4 w-4"/><span>{movie.year}</span>
             </div>
             {movie.directorDTO &&
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <User className="mb-1 h-4 w-4" /><span className="line-clamp-1">{movie.directorDTO.name}</span>
+                <User className="mb-1 h-4 w-4"/><span className="line-clamp-1">{movie.directorDTO.name}</span>
               </div>}
             <Badge variant="outline" className="text-xs">{movie.genre}</Badge>
-            {movie.description && <div className="flex items-center gap-2 pt-3 pl-2 text-sm text-muted-foreground"><span className="line-clamp-1">{movie.description}</span></div>}
+            {movie.description && <div className="flex items-center gap-2 pt-3 pl-2 text-sm text-muted-foreground"><span
+              className="line-clamp-1">{movie.description}</span></div>}
 
             {/* User Rating Stars */}
             {!user?.isAdmin && (
               <div className="mt-4">
                 <div className="text-sm font-medium text-muted-foreground mb-1">Rate this movie:</div>
-                <StarRating rating={userRating} onRate={handleRate} />
+                <StarRating rating={userRating} onRate={handleRate}/>
               </div>
             )}
           </div>

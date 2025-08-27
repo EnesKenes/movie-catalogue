@@ -40,7 +40,7 @@ const stringToHSL = (str) => {
 };
 
 // Reusable component: Roles Badge
-const RoleBadges = ({ roles, selectedRoles = [], onToggle, isEditable = false }) => {
+const RoleBadges = ({roles, selectedRoles = [], onToggle, isEditable = false}) => {
   return (
     <div className="flex flex-wrap gap-2">
       {roles.map(role => {
@@ -59,7 +59,7 @@ const RoleBadges = ({ roles, selectedRoles = [], onToggle, isEditable = false })
             className={isEditable ? "cursor-pointer select-none" : "text-xs"}
             onClick={isEditable ? () => onToggle(roleName) : undefined}
           >
-            {roleName === 'ADMIN' && !isEditable && <Shield className="h-3 w-3 mr-1" />}
+            {roleName === 'ADMIN' && !isEditable && <Shield className="h-3 w-3 mr-1"/>}
             {roleName}
           </Badge>
         );
@@ -81,7 +81,7 @@ const UserCard = ({user, onEdit, onDelete, onViewDetails}) => {
             <div className="space-y-1">
               <div className="flex items-center gap-1">
                 <h3 className="text-lg font-semibold text-foreground">{user.username}</h3>
-                <RoleBadges roles={user.roles} />
+                <RoleBadges roles={user.roles}/>
               </div>
             </div>
           </div>
@@ -181,7 +181,7 @@ const UsersManager = () => {
         username: editedUsername,
         roles: editedRoles.map(r => {
           const role = availableRoles.find(ar => ar.name === r.name);
-          return { id: role?.id, name: r.name };
+          return {id: role?.id, name: r.name};
         })
       };
       await apiService.updateUser(editUser.username, payload);
@@ -221,17 +221,18 @@ const UsersManager = () => {
     const state = isEdit ? editedRoles : newUser.roles;
     const setter = isEdit
       ? setEditedRoles
-      : (val) => setNewUser(prev => ({ ...prev, roles: val }));
+      : (val) => setNewUser(prev => ({...prev, roles: val}));
 
     const hasRole = state.some(r => r.name === roleName);
-    setter(hasRole ? state.filter(r => r.name !== roleName) : [...state, { name: roleName }]);
+    setter(hasRole ? state.filter(r => r.name !== roleName) : [...state, {name: roleName}]);
   };
 
   const filteredUsers = users.filter(user => {
 
     const searchTerm = filters.searchTerm?.toLowerCase() || '';
 
-    return user.username.toLowerCase().includes(searchTerm);x
+    return user.username.toLowerCase().includes(searchTerm);
+    x
   });
 
   if (loading) {

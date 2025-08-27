@@ -6,7 +6,7 @@ import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../ui/c
 import {Alert, AlertDescription} from '../ui/alert';
 import {useAuth} from '../../contexts/AuthContext';
 import {Link, useNavigate} from 'react-router-dom';
-import {Eye, EyeOff, Film, Loader2} from 'lucide-react';
+import {Eye, EyeOff, Loader2} from 'lucide-react';
 import {useToast} from '../../hooks/use-toast';
 import LogoHeader from "../ui/LogoHeader.jsx";
 
@@ -137,22 +137,22 @@ const LoginForm = () => {
             </form>
 
             <div className="mt-8 text-center text-sm text-muted-foreground ">
-                Don't have an account?{' '}
+              Don't have an account?{' '}
+              <Link
+                to="/register"
+                className="text-primary font-semibold hover:text-primary-hover transition-colors"
+              >
+                Sign up
+              </Link>
+
+              <div className="mt-4 text-center">
                 <Link
-                  to="/register"
+                  to="/forgot-password"
                   className="text-primary font-semibold hover:text-primary-hover transition-colors"
                 >
-                  Sign up
+                  Forgot Password?
                 </Link>
-
-                <div className="mt-4 text-center">
-                  <Link
-                    to="/forgot-password"
-                    className="text-primary font-semibold hover:text-primary-hover transition-colors"
-                  >
-                    Forgot Password?
-                  </Link>
-                </div>
+              </div>
 
             </div>
           </CardContent>

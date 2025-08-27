@@ -6,7 +6,7 @@ import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../ui/c
 import {Alert, AlertDescription} from '../ui/alert';
 import {useAuth} from '../../contexts/AuthContext';
 import {Link, useNavigate} from 'react-router-dom';
-import {CheckCircle, Eye, EyeOff, Film, Loader2} from 'lucide-react';
+import {CheckCircle, Eye, EyeOff, Loader2} from 'lucide-react';
 import {useToast} from '../../hooks/use-toast';
 import LogoHeader from "../ui/LogoHeader.jsx";
 
@@ -42,8 +42,8 @@ const RegisterForm = () => {
   };
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    const {name, value} = e.target;
+    setFormData(prev => ({...prev, [name]: value}));
 
     if (name === 'password') {
       setPasswordErrors(validatePassword(value));

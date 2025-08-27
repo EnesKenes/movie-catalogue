@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
-import { Alert, AlertDescription } from '../ui/alert';
-import { Film, Loader2 } from 'lucide-react';
-import { useToast } from '../../hooks/use-toast';
+import React, {useState} from 'react';
+import {Button} from '../ui/button';
+import {Input} from '../ui/input';
+import {Label} from '../ui/label';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../ui/card';
+import {Alert, AlertDescription} from '../ui/alert';
+import {Loader2} from 'lucide-react';
+import {useToast} from '../../hooks/use-toast';
 import apiService from "../../services/api";
 import LogoHeader from "../ui/LogoHeader.jsx";
 
@@ -14,7 +14,7 @@ const ForgotPassword = () => {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
+  const {toast} = useToast();
 
   const handleSubmit = async (e) => {
     e.preventDefault();

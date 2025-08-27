@@ -32,10 +32,10 @@ const App = () => (
             <Route path="/" element={<Navigate to="/movies" replace/>}/>
 
             {/* Public routes */}
-            <Route path="/login" element={<LoginForm />} />
-            <Route path="/register" element={<RegisterForm />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/login" element={<LoginForm/>}/>
+            <Route path="/register" element={<RegisterForm/>}/>
+            <Route path="/forgot-password" element={<ForgotPassword/>}/>
+            <Route path="/reset-password" element={<ResetPassword/>}/>
 
             {/* Protected user routes (block admins) */}
             <Route path="/movies" element={

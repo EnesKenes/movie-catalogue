@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {Card, CardContent} from '../../components/ui/card';
 import {Button} from '../../components/ui/button';
 import {Badge} from '../../components/ui/badge';
@@ -16,17 +16,16 @@ import Pagination from "../../components/Layout/Pagination";
 import MovieGrid from "../../components/Movies/MovieGrid";
 import {usePagedData} from "../../hooks/usePagedData";
 import {useEntityManagement} from "../../hooks/useEntityManagement";
-import {useCallback} from "react";
 
 const MoviesManager = () => {
   const {toast} = useToast();
 
   // custom hooks for pagination and entity management
-  const [filters, setFilters] = useState({ searchTerm: '', searchType: 'title', genre: '', year: '' });
+  const [filters, setFilters] = useState({searchTerm: '', searchType: 'title', genre: '', year: ''});
 
   const fetchMoviesPaged = useCallback(
     (page, size) => {
-      const { searchTerm, searchType, genre, year } = filters;
+      const {searchTerm, searchType, genre, year} = filters;
 
       // Choose endpoint based on searchType
       if (searchType === 'title' && searchTerm.trim()) {
@@ -189,7 +188,7 @@ const MoviesManager = () => {
           {/* Search Bar */}
           <SearchBar
             onSearch={(newFilters) => setFilters(newFilters)}
-            onClear={() => setFilters({ searchTerm: '', searchType: 'title', genre: '', year: '' })}
+            onClear={() => setFilters({searchTerm: '', searchType: 'title', genre: '', year: ''})}
             initialFilters={filters}
             // showFilters
           />

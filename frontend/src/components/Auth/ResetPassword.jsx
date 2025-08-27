@@ -1,23 +1,22 @@
-import React, { useState } from 'react';
-import { useLocation, Link } from 'react-router-dom';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
-import { CheckCircle, Eye, EyeOff, Film, Loader2 } from 'lucide-react';
-import { useToast } from '../ui/use-toast';
+import React, {useState} from 'react';
+import {Link, useLocation, useNavigate} from 'react-router-dom';
+import {Button} from '../ui/button';
+import {Input} from '../ui/input';
+import {Label} from '../ui/label';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '../ui/card';
+import {CheckCircle, Eye, EyeOff, Loader2} from 'lucide-react';
+import {useToast} from '../ui/use-toast';
 import apiService from '../../services/api';
 import LogoHeader from "../ui/LogoHeader";
-import {useNavigate} from "react-router-dom";
 
 const ResetPassword = () => {
-  const [formData, setFormData] = useState({ password: '', confirmPassword: '' });
+  const [formData, setFormData] = useState({password: '', confirmPassword: ''});
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [passwordErrors, setPasswordErrors] = useState([]);
-  const { toast } = useToast();
+  const {toast} = useToast();
   const navigate = useNavigate();
 
   const query = new URLSearchParams(useLocation().search);
@@ -33,8 +32,8 @@ const ResetPassword = () => {
   };
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    const {name, value} = e.target;
+    setFormData(prev => ({...prev, [name]: value}));
 
     if (name === 'password') setPasswordErrors(validatePassword(value));
   };
@@ -43,11 +42,11 @@ const ResetPassword = () => {
     e.preventDefault();
     const passwordValidationErrors = validatePassword(formData.password);
     if (passwordValidationErrors.length > 0) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Password does not meet requirements.' });
+      toast({variant: 'destructive', title: 'Error', description: 'Password does not meet requirements.'});
       return;
     }
     if (formData.password !== formData.confirmPassword) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Passwords do not match.' });
+      toast({variant: 'destructive', title: 'Error', description: 'Passwords do not match.'});
       return;
     }
 
@@ -55,14 +54,14 @@ const ResetPassword = () => {
     try {
       await apiService.resetPassword(token, formData.password);
       setSuccess(true);
-      toast({ title: 'Password Reset', description: 'Your password has been successfully reset.' });
+      toast({title: 'Password Reset', description: 'Your password has been successfully reset.'});
 
       // Redirect after 4 seconds
       setTimeout(() => {
         navigate('/login');
       }, 4000);
     } catch (err) {
-      toast({ variant: 'destructive', title: 'Error', description: err.message || 'Something went wrong.' });
+      toast({variant: 'destructive', title: 'Error', description: err.message || 'Something went wrong.'});
     } finally {
       setLoading(false);
     }
@@ -108,7 +107,8 @@ const ResetPassword = () => {
                       onClick={() => setShowPassword(!showPassword)}
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
-                      {showPassword ? <EyeOff className="h-5 w-5 text-muted-foreground" /> : <Eye className="h-5 w-5 text-muted-foreground" />}
+                      {showPassword ? <EyeOff className="h-5 w-5 text-muted-foreground"/> :
+                        <Eye className="h-5 w-5 text-muted-foreground"/>}
                     </Button>
                   </div>
                   {formData.password.length > 0 && (
@@ -116,8 +116,9 @@ const ResetPassword = () => {
                       {['At least 6 characters', 'One uppercase letter', 'One lowercase letter', 'One number'].map((req, idx) => {
                         const valid = !passwordErrors.includes(req);
                         return (
-                          <div key={idx} className={`flex items-center gap-1 ${valid ? 'text-green-500' : 'text-muted-foreground'}`}>
-                            <CheckCircle className={`h-3 w-3 ${valid ? 'opacity-100' : 'opacity-30'}`} />
+                          <div key={idx}
+                               className={`flex items-center gap-1 ${valid ? 'text-green-500' : 'text-muted-foreground'}`}>
+                            <CheckCircle className={`h-3 w-3 ${valid ? 'opacity-100' : 'opacity-30'}`}/>
                             <span>{req}</span>
                           </div>
                         );
@@ -147,7 +148,8 @@ const ResetPassword = () => {
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                       aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
                     >
-                      {showConfirmPassword ? <EyeOff className="h-5 w-5 text-muted-foreground" /> : <Eye className="h-5 w-5 text-muted-foreground" />}
+                      {showConfirmPassword ? <EyeOff className="h-5 w-5 text-muted-foreground"/> :
+                        <Eye className="h-5 w-5 text-muted-foreground"/>}
                     </Button>
                   </div>
                 </div>
@@ -159,7 +161,7 @@ const ResetPassword = () => {
                 >
                   {loading ? (
                     <>
-                      <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Resetting...
+                      <Loader2 className="mr-2 h-5 w-5 animate-spin"/> Resetting...
                     </>
                   ) : 'Reset Password'}
                 </Button>
