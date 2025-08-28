@@ -74,9 +74,14 @@ const MoviesManager = () => {
     }
   }, [filters]);
 
+  useEffect(() => {
+    fetchDirectors();
+  }, []);
+
+  // This should fetch all directors, may need to add an endpoint for that
   const fetchDirectors = async () => {
     try {
-      const response = await apiService.getPagedDirectors(0, 100);
+      const response = await apiService.getPagedDirectors(0, 1000);
       setDirectors(response.content || []);
     } catch (error) {
       console.error('Failed to fetch directors:', error);
