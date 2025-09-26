@@ -1,9 +1,1 @@
-# Ignore application properties
 backend/src/main/resources/application.properties
-frontend/.env
-
-# Node / Java artifacts
-node_modules/
-dist/
-target/
-*.log
